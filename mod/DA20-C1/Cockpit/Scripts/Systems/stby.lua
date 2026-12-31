@@ -134,7 +134,6 @@ end
 local function right_horizon()
     local p, r, free = pget("DA20_STBY_DRUM_P"), pget("DA20_STBY_DRUM_R"), pget("DA20_STBY_FREE")
     if free > 0 then
-        axes()
         local f, u, s = to_body(pget("DA20_STBY_SX"), pget("DA20_STBY_SY"), pget("DA20_STBY_SZ"))
         local two = 2 * math.pi
         p = p + (asin(clamp(f, -1, 1)) - p) * free
@@ -166,30 +165,22 @@ end
 local terrain
 do local ok, t = pcall(require, "terrain"); if ok and type(t) == "table" then terrain = t end end
 
-local function follow(at, to, step) return math.abs(to - at) <= step and to or at + (to > at and step or -step) end
-
-function update()
-    baro_at, symbol_at = follow(baro_at, baro, 0.6 * DT), follow(symbol_at, symbol, 12 * DT)
-    pset("DA20_STBY_BARO_INHG", baro_at)
-    pset("DA20_STBY_SYMBOL", symbol_at)
-    hold_still()
-
-    -- airspeed (pneumatic, from the same pitot-static probe)
+-- Airspeed, altimeter and compass: each seat of a shared cockpit moves its own (the flight model gives it the air data of the computer that flies)
+local function plumb()                          -- which way a plumb bob in the cockpit calls up
+    local nx, ny, nz = pget("DA20_NX"), pget("DA20_NY"), pget("DA20_NZ")
+    if nx * nx + ny * ny + nz * nz > 0.04 then return unit(to_earth(nx, ny, nz)) end
+    return 0, 1, 0
+end
+local function pneumatic()
+    -- airspeed (from the same pitot-static probe)
     pset("DA20_STBY_ASI", clamp(pget("DA20_IAS_KT"), 0, 200))
-
     -- altimeter drums / needles
     local alt = pget("DA20_STBY_ALT_FT")
     pset("DA20_STBY_ALT_100", (alt % 1000) / 1000)
     pset("DA20_STBY_ALT_1000", (alt % 10000) / 10000)
     pset("DA20_STBY_ALT_10000", (alt % 100000) / 100000)
-
-    -- which way a plumb bob in the cockpit calls up (from the flight model)
-    axes()
-    local nx, ny, nz = pget("DA20_NX"), pget("DA20_NY"), pget("DA20_NZ")
-    local ax, ay, az = 0, 1, 0
-    if nx * nx + ny * ny + nz * nz > 0.04 then ax, ay, az = unit(to_earth(nx, ny, nz)) end
-    horizon(ax, ay, az)
-
+end
+local function magnetic(ax, ay, az)
     -- the dip of the field follows from the latitude
     dip_t = dip_t - DT
     if dip_t <= 0 then
@@ -202,5 +193,20 @@ function update()
     pset("DA20_COMPASS", compass)
 end
 
-da20_link_install("STBY", DT, { right = function() hold_still(); right_horizon() end })
+local function follow(at, to, step) return math.abs(to - at) <= step and to or at + (to > at and step or -step) end
+
+function update()
+    baro_at, symbol_at = follow(baro_at, baro, 0.6 * DT), follow(symbol_at, symbol, 12 * DT)
+    pset("DA20_STBY_BARO_INHG", baro_at)
+    pset("DA20_STBY_SYMBOL", symbol_at)
+    hold_still()
+
+    pneumatic()
+    axes()
+    local ax, ay, az = plumb()
+    horizon(ax, ay, az)
+    magnetic(ax, ay, az)
+end
+
+da20_link_install("STBY", DT, { right = function() hold_still(); axes(); right_horizon(); pneumatic(); magnetic(plumb()) end })
 need_to_be_closed = false

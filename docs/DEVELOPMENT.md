@@ -83,7 +83,7 @@ last figure to 0 (hundreds of feet between 80 and 00). `tapes()` in `Systems/g50
 `Indicators/PFD/page.lua` draws them. Below sea level the drums run the other way with a minus sign.
 
 ### Two seats
-Seat keys: `1` left, `2` right, `C` takes the controls (the mod does the handover itself, through its own link; whoever pressed `C` last has them). Both players need the same mod files.
+Seat keys: `1` left, `2` right, `C` takes the controls (whoever pressed `C` last has them). Both players need the same mod files.
 
 DCS moves the aircraft for both players and shows its outside; the official interface for mods has nothing for sharing the cockpit. The mod has its own
 link between the two computers (`efm/src/crew_link.cpp`, `Cockpit/Scripts/Systems/da20_link.lua`), and two ways for its packets:
@@ -97,18 +97,26 @@ link between the two computers (`efm/src/crew_link.cpp`, `Cockpit/Scripts/System
 How it works:
 - The systems (electrics, G500, GNS 430W, radios, transponder, ELT ...) run on the left seat's computer. The right seat sees the same
   screens, lights and switch positions; its clicks and keys are carried out by the left seat's systems. A late joiner gets everything.
-- Engine, fuel, flaps and trim are calculated on the computer that moves the aircraft (DCS picks the left seat's). Stick, pedals,
+- `C` is DCS's own `iCommandNetCrewRequestControl`: DCS lets the computer of whoever pressed it move the aircraft (position, speed and attitude go over; the
+  rest is there already through the link). `is_fm_master` of `cockpit::avSyncable` tells the DLL whose turn it is. The mod hands over the controls at the
+  same moment, so the new pilot flies through the link until DCS has followed, and goes on like that if it does not. Who may take the aircraft:
+  `NetCrewControlPriority` in `DA20-C1.lua` (Mission Editor option). `DA20_DCS_HANDOVER = false` in `link_config.lua`: as in version 1.0.
+  DCS shows the right seat the outside parts of the left seat's aircraft whoever flies, so they say nothing about who moves it.
+- The computer that only watches gets speeds and attitudes from DCS that do not fit together, so it does not work out airspeed, vertical speed, ball, stall horn
+  and the forces on compass and horizon itself but takes them from the one that flies (`airOf` in `dcs_api.cpp`). Each seat moves its own needles from them.
+- DCS deletes the crew device through its table and with its own C library: see `dcsAlloc` in `crew_net.cpp` (version 1.0 made DCS close when a mission ended).
+- Engine, fuel, flaps and trim are calculated on the computer that moves the aircraft (at first the left seat's). Stick, pedals,
   throttle and brakes come from whoever has the controls, over the link if need be. After a handover the throttle stays where it was
   until the new pilot moves his own lever.
 - If the link drops, the left seat carries on alone; the right seat keeps the last picture for 30 s and catches up when it is back.
 - After a pause of the game the controls stay with whoever had them.
-- The player whose computer does not move the aircraft (normally the right seat) sees it through DCS's network code, which follows the true
+- The player whose computer does not move the aircraft sees it through DCS's network code, which follows the true
   movement like a mass on a soft spring: about 0.35 s behind the stick, and swinging past the end (measured from a video). `FollowInverse` in
   `efm/src/follow.cpp` therefore passes his stick to the aircraft through the inverse of that filter: what he sees then follows his stick after about
   0.15 s in the simulation, and a steady stick is passed on as it is. The other player sees his stick as he holds it, and the aircraft moving a little more
   briskly. DCS's filter is measured in flight (`FollowMeter`, separately below and above 180 km/h, where DCS changes its setting) and kept in
   `DA20_follow.txt`; `DA20_lag.csv` records the first three minutes of every flight through the link. `lag_help = no` in `crew_link.txt` switches it off.
-  The left seat's computer has no such delay: whoever flies most sits best on the left. Both horizons in the right seat follow the picture outside.
+  This is only needed while somebody flies through the link. Both horizons in the right seat follow the picture outside.
 - DCS also hands the left pilot's stick to the right seat's flight model, 20 times a second. While the link is up this is taken back
   (`otherStick()` in `dcs_api.cpp`); otherwise the right pilot's stick jumps to the other one's position whenever he holds it still.
 - Finding each other (directly): same home network, or one of the two hosts the session. Settings (friend's address, VPN, opening the port on the

@@ -2,11 +2,16 @@
 local cscripts = folder .. "../../../Cockpit/Scripts/"
 dofile(cscripts .. "devices.lua")
 dofile(cscripts .. "command_defs.lua")
+dofile(cscripts .. "link_config.lua")
+-- "take the controls": pressed, DCS is asked to hand over the aircraft; let go, the mod's own link hands over the controls (whichever comes first)
+local TAKE = DA20_DCS_HANDOVER and DA20_DCS_LINK
+    and {combos = {{key = 'C'}}, down = iCommandNetCrewRequestControl or 1672, up = Keys.TakeControls, name = _('Take the controls (shared cockpit)'), category = _('Crew Control')}
+    or {combos = {{key = 'C'}}, down = device_commands.crew_take, cockpit_device_id = devices.CLOCK, value_down = 1, name = _('Take the controls (shared cockpit)'), category = _('Crew Control')}
 local res = external_profile("Config/Input/Aircrafts/common_keyboard_binding.lua")
 join(res.keyCommands, {
     {combos = {{key = '1'}}, down = iCommandViewCockpitChangeSeat, value_down = 1, name = _('Sit in the LEFT seat'), category = _('Crew Control')},
     {combos = {{key = '2'}}, down = iCommandViewCockpitChangeSeat, value_down = 2, name = _('Sit in the RIGHT seat'), category = _('Crew Control')},
-    {combos = {{key = 'C'}}, down = device_commands.crew_take, cockpit_device_id = devices.CLOCK, value_down = 1, name = _('Take the controls (shared cockpit)'), category = _('Crew Control')},
+    TAKE,
     {combos = {{key = '3'}}, down = iCommandViewSnapView2, up = iCommandViewSnapViewStop, name = _('Look at the G500 (hold)'), category = {_('DA20-C1'), _('View')}},
     {combos = {{key = '4'}}, down = iCommandViewSnapView0, up = iCommandViewSnapViewStop, name = _('Look at the GNS 430 (hold)'), category = {_('DA20-C1'), _('View')}},
     {combos = {{key = '5'}}, down = iCommandViewSnapView3, up = iCommandViewSnapViewStop, name = _('Look at the engine gauges (hold)'), category = {_('DA20-C1'), _('View')}},

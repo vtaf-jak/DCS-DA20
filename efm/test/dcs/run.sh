@@ -13,7 +13,7 @@ run "$T" $W crewnet.exe >/dev/null 2>&1; bad=0
 pair() { name=$1; dir=$2; shift 2; echo "== $name"; run "$dir" "$@" $W crewnet.exe 0 "Z:$T/m0" "p$$$name" > "$T/o0" 2>&1 & a=$!; run "$dir" "$@" $W crewnet.exe 1 "Z:$T/m1" "p$$$name" > "$T/o1" 2>&1 || bad=1; wait $a || bad=1; cat "$T/o0" "$T/o1"; grep -E "through DCS" "$T/m0/DA20_link.log" | head -4; }
 pair link "$T"
 pair newer "$T" FAKE_NEWER=1
-pair less "$T/less" FAKE_SINGLE=1
+pair less "$T/less" FAKE_SINGLE=1 FAKE_LESS=1
 pair single "$T" FAKE_SINGLE=1
 pair nodevice "$T" FAKE_NODEVICE=1
 [ $bad = 0 ] && echo "ALL OK" || { echo FAILED; exit 1; }

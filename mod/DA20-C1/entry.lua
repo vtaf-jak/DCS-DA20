@@ -8,7 +8,7 @@ declare_plugin(self_ID, {
     displayName    = _("DA20-C1 Eclipse"),
     fileMenuName   = _("DA20-C1"),
     update_id      = "DA20-C1",
-    version        = "1.0.0",
+    version        = "1.1.0",
     state          = "installed",
     developerName  = _("DA20-C1 mod"),
     info           = _("Diamond DA20-C1 Eclipse two-seat trainer: Continental IO-240-B (125 hp), fixed-pitch propeller, G500 PFD/MFD. External flight model calibrated to the DA20-C1 AFM."),

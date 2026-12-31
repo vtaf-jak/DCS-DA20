@@ -56,6 +56,7 @@ crewtest: test/crewtest
 	./test/crewtest ../mod/DA20-C1 0.15 1
 	./test/crewtest ../mod/DA20-C1 0 0 dcs
 	./test/crewtest ../mod/DA20-C1 0.05 0 both
+	./test/crewtest ../mod/DA20-C1 0 0 native
 
 # the DLL in a stand-in for DCS, with the crew connection of DCS (needs wine64)
 dcstest: dll

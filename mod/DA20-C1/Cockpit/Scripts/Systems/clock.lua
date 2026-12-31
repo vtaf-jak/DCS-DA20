@@ -6,7 +6,7 @@ make_default_activity(0.5)
 dev:listen_command(device_commands.crew_take)
 
 -- weights from the mission editor (options of the aircraft): the flight model adds them. (+ 1000: 0 means not set)
-local WEIGHTS = { PilotWeight = "DA20_W_PILOT", PassengerWeight = "DA20_W_RIGHT", BaggageWeight = "DA20_W_BAG" }
+local WEIGHTS = { PilotWeight = "DA20_W_PILOT", PassengerWeight = "DA20_W_RIGHT", BaggageWeight = "DA20_W_BAG", NetCrewControlPriority = "DA20_CTL_PRIO" }
 function post_initialize()
     for n, p in pairs(WEIGHTS) do
         local ok, v = pcall(function() return get_aircraft_property(n) end)
@@ -25,7 +25,7 @@ local function overweight()
     heavy = m > MTOW + 1.5 or (heavy and m > MTOW - 5)
 end
 
--- C: take the controls (shared cockpit). Handled by this mod's own link (efm/src/dcs_api.cpp), not by DCS.
+-- take the controls with the key binding of version 1.0 (link_config.lua, DA20_DCS_HANDOVER = false); otherwise C goes to DCS and to the flight model DLL
 function SetCommand(command, value)
     if command == device_commands.crew_take and value > 0 then da20_crew_take() end
 end

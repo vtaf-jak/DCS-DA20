@@ -624,7 +624,7 @@ def lua_commands():
     L.append('-- commands handled directly by the external flight model (sent without a cockpit device)')
     L.append('Keys = {')
     for name, val in [("BrakeLeftAxis", 10101), ("BrakeRightAxis", 10102), ("BrakeBothAxis", 10103), ("BrakeLeftOn", 10104),
-                      ("BrakeLeftOff", 10105), ("BrakeRightOn", 10106), ("BrakeRightOff", 10107), ("ThrottleSet", 10110)]:
+                      ("BrakeLeftOff", 10105), ("BrakeRightOn", 10106), ("BrakeRightOff", 10107), ("ThrottleSet", 10110), ("TakeControls", 10111)]:
         L.append('    %s = %d,' % (name, val))
     L.append('}')
     return "\n".join(L) + "\n"

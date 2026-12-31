@@ -1,5 +1,5 @@
 -- Two seats: tells the flight model DLL which seat this player sits in, and shows short messages about the shared cockpit.
-local shown, fly, wait = nil, nil, 0
+local shown, fly, wait, keys, slow = nil, nil, 0, nil, nil
 
 local function say(s)
     if print_message_to_user then pcall(print_message_to_user, s) end
@@ -11,6 +11,12 @@ function da20_crew_take()
         if pget("DA20_LINK_FLY") > 0.5 then say("DA20: you already have the controls") end
         pset("DA20_CTL_REQ", pget("DA20_CTL_REQ") + 1)
     elseif st > 0 then say("DA20: the controls can only be handed over while the two cockpits are linked") end
+end
+-- C went straight to DCS and to the DLL: only the messages are left to do here
+local function key_pressed(st)
+    local k = pget("DA20_LINK_KEY")
+    if keys and k > keys and st > 0 and st ~= 2 then say("DA20: the controls can only be handed over while the two cockpits are linked") end
+    keys = k
 end
 
 -- called twice a second by clock.lua
@@ -36,10 +42,20 @@ function da20_crew_status()
         wait = wait + 1
         if wait == 40 then say("DA20: no link to the left seat's computer yet. DA20_link.log in the mod folder says why") end
     end
+    key_pressed(st)
+    local mine = pget("DA20_LINK_HERE")
     if st == 2 then
-        if fly ~= nil and f ~= fly then say(f > 0.5 and "DA20: you have the controls" or "DA20: the other seat has the controls") end
+        if fly ~= nil and f ~= fly then
+            say(f > 0.5 and "DA20: you have the controls" or "DA20: the other seat has the controls")
+            slow = f > 0.5 and mine < 0.5 and 0 or nil
+        end
+        -- DCS follows a moment later: from then on the aircraft is moved by this player's computer
+        if slow then
+            slow = slow + 1
+            if mine > 0.5 then slow = nil elseif slow == 8 then slow = nil; say("DA20: DCS keeps the aircraft on the other computer, it will react a little late") end
+        end
         fly = f
     else
-        fly = nil
+        fly, slow = nil, nil
     end
 end

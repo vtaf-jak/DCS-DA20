@@ -233,4 +233,5 @@ Keys = {
     BrakeRightOn = 10106,
     BrakeRightOff = 10107,
     ThrottleSet = 10110,
+    TakeControls = 10111,
 }

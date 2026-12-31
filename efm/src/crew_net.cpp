@@ -15,7 +15,7 @@ constexpr size_t kObject = 4096;                    // room for cockpit::avLuaDe
 constexpr size_t kSync = 256;                       // room for cockpit::avSyncable (16 bytes)
 constexpr size_t kSlots = 16;                       // functions copied from its table
 constexpr size_t kTypeKey = 0x10;                   // where the factory leaves the class identifier
-enum Slot { S_COMMAND = 4, S_EVENT = 5, S_UPDATE = 6, S_POST_INIT = 7, S_NET = 12 };
+enum Slot { S_DELETE = 1, S_COMMAND = 4, S_EVENT = 5, S_UPDATE = 6, S_POST_INIT = 7, S_NET = 12 };
 constexpr char kClass[] = "class DA20::avCrewNet";  // in device_init.lua without "class "
 constexpr uint16_t kMessage = 20;                   // our message number
 constexpr size_t kWords = 30;                       // data words in one message: small, as DCS's own are
@@ -109,6 +109,19 @@ void resolve() {
 }
 
 // ---------------------------------------------------------------- the device
+// DCS does not give a device back to the factory that made it: it deletes it itself, through the table, and its delete belongs to the C library of
+// DCS (ucrtbase.dll). This DLL has another one with a heap of its own. Memory from there makes Windows end the program (heap corruption, C0000374, without
+// a crash report of DCS) whenever a cockpit is closed. So the memory comes from DCS's library, and the deletion passes through here (devDelete).
+void* dcsAlloc(size_t n) {
+    using F = void* (*)(size_t, size_t);
+    HMODULE m = GetModuleHandleA("ucrtbase.dll"); F f = m ? reinterpret_cast<F>(reinterpret_cast<void*>(GetProcAddress(m, "calloc"))) : nullptr;
+    return f ? f(1, n) : HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, n);          // (the same heap: that library uses the one of the process)
+}
+void dcsFree(void* p) {
+    using F = void (*)(void*);
+    HMODULE m = GetModuleHandleA("ucrtbase.dll"); F f = m ? reinterpret_cast<F>(reinterpret_cast<void*>(GetProcAddress(m, "free"))) : nullptr;
+    if (f) f(p); else HeapFree(GetProcessHeap(), 0, p);
+}
 struct Tail {                                       // behind DCS's object
     alignas(16) uint8_t sync[kSync]; bool synced; MsFunction onValue, onWords;
 };
@@ -182,6 +195,8 @@ void devPostInit(void* self) {
     g_state = "open";
     dcsLog("crew connection through DCS: open");
 }
+void takeApart(void* o);
+void* devDelete(void* self, unsigned flags) { takeApart(self); if (flags & 1u) dcsFree(self); return self; }
 bool devNet(void* self, uint8_t peer, uint8_t flag, void* stream) { return g_api.netSync(tail(self)->sync, peer, flag, stream); }
 
 // is DCS's class still the one this was written for?
@@ -196,7 +211,7 @@ void finalRelease(Factory*) {}
 void* deletingDtor(Factory* f, unsigned) { return f; }
 void* createDevice(Factory*, const Identifier* id) {
     if (!id || !g_api.factory) return nullptr;
-    void* o = std::calloc(1, kObject + sizeof(Tail) + 16);
+    void* o = dcsAlloc(kObject + sizeof(Tail) + 16);
     if (!o) return nullptr;
     g_api.makeDevice(o);
     std::memcpy(static_cast<uint8_t*>(o) + kTypeKey, id, sizeof *id);
@@ -207,21 +222,21 @@ void* createDevice(Factory*, const Identifier* id) {
     if (!g_table) {
         g_table = *static_cast<void***>(o);
         std::memcpy(g_ours, g_table - 1, sizeof g_ours);                                                  // (one before the first: the type information)
+        g_ours[S_DELETE + 1] = reinterpret_cast<void*>(&devDelete);
         g_ours[S_EVENT + 1] = reinterpret_cast<void*>(&devEvent); g_ours[S_UPDATE + 1] = reinterpret_cast<void*>(&devUpdate);
         g_ours[S_POST_INIT + 1] = reinterpret_cast<void*>(&devPostInit); g_ours[S_NET + 1] = reinterpret_cast<void*>(&devNet);
     }
     *static_cast<void***>(o) = &g_ours[1];
     return o;
 }
-void destroyDevice(Factory*, void* o) {
-    if (!o) return;
-    if (o == g_dev) { Lock l; g_dev = nullptr; g_mp = false; g_master = -1; clearQueues(); g_state = "closed"; }
+void takeApart(void* o) {
+    if (o == g_dev) { Lock l; g_dev = nullptr; g_mp = false; g_master = -1; clearQueues(); g_state = "closed"; dcsLog("crew connection through DCS: closed"); }
     Tail* t = tail(o);
     if (t->synced) { g_api.endSync(t->sync); t->synced = false; }
     if (*static_cast<void***>(o) == &g_ours[1]) *static_cast<void***>(o) = g_table;
     g_api.endDevice(o);
-    std::free(o);
 }
+void destroyDevice(Factory*, void* o) { if (o) { takeApart(o); dcsFree(o); } }
 const FactoryTable kFactory = {finalRelease, deletingDtor, createDevice, destroyDevice};
 Factory g_factory{&kFactory, 0, 0, nullptr, 0};
 Identifier g_id{nullptr};

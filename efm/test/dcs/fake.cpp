@@ -22,7 +22,8 @@ X void f_addF(void*, Factory* f) { g_f = f; ++f->refs; }
 X void f_remF(void*, Factory* f) { if (f == g_f) g_f = nullptr; }
 X void f_log(const char* c, int, const char* t) { std::printf("  dcs.log %s: %s\n", c, t); std::fflush(stdout); }
 X void* fake_create(const char* cls) { const std::string k = std::string("class ") + cls; if (!g_f || !g_names.count(k) || g_names[k] != g_fid) return nullptr; Identifier i{g_fid}; return g_f->t->create(g_f, &i); }
-X void fake_destroy(void* o) { g_f->t->destroy(g_f, o); }
+// DCS deletes a device through its table (entry 1), not through the factory (seen in crash dumps, January 2027)
+X void fake_destroy(void* o) { (*(void* (***)(void*, unsigned))o)[1](o, 1); }
 // ---------------------------------------------------------------- CockpitBase: parameters
 struct V { bool t = false; double n = 0; std::string s; }; static std::map<std::string, V> P;
 X void* p_handle(const char* n) { return &P[n]; }
@@ -38,7 +39,11 @@ X void d_event(void*, const void*, const void*) { ++g_calls[5]; }
 X void d_update(void*) { ++g_calls[6]; }
 X void d_postinit(void*) { ++g_calls[7]; }
 X bool d_net(void*, uint8_t, uint8_t, void*) { die("the device's own network function was called"); return false; }
-extern "C" { void* g_full[18] = {(void*)0x1234, (void*)any<0>, (void*)any<1>, (void*)any<2>, (void*)any<3>, (void*)d_command, (void*)d_event, (void*)d_update, (void*)d_postinit,
+X void d_dtor(void* o);
+// the heap of DCS's C library (in Windows that of the process; Wine gives the library one of its own)
+static HANDLE dcsHeap() { HMODULE m = GetModuleHandleA("ucrtbase.dll"); auto f = m ? (intptr_t (*)())(void*)GetProcAddress(m, "_get_heap_handle") : nullptr; return f ? (HANDLE)f() : GetProcessHeap(); }
+static void* d_delete(void* o, unsigned flags) { d_dtor(o); if (!HeapValidate(dcsHeap(), 0, o)) die("memory from another heap: Windows would end DCS here"); if (flags & 1) HeapFree(dcsHeap(), 0, o); return o; }
+extern "C" { void* g_full[18] = {(void*)0x1234, (void*)any<0>, (void*)d_delete, (void*)any<2>, (void*)any<3>, (void*)d_command, (void*)d_event, (void*)d_update, (void*)d_postinit,
     (void*)any<8>, (void*)any<9>, (void*)any<10>, (void*)any<11>, (void*)d_net, (void*)any<13>, (void*)any<14>, (void*)any<15>, nullptr}; }
 asm(".globl av_table\n.set av_table, g_full+8\n");
 extern "C" void* av_table[];
@@ -55,10 +60,12 @@ struct Span { const uint32_t* d; size_t n; };
 struct Impl { Fn value{}, words{}; bool ready = false, listening = false; float v = 0; };
 struct Sync { void* t; Impl* i; };
 struct Pipe { volatile LONG head, tail; struct { uint32_t n, id, w[256]; } q[4096]; };
-static Pipe* pipes() { static Pipe* p = nullptr; if (!p) { HANDLE h = CreateFileMappingA(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE, 0, sizeof(Pipe) * 2, getenv("FAKE_PIPE")); p = (Pipe*)MapViewOfFile(h, FILE_MAP_ALL_ACCESS, 0, 0, 0); } return p; }
+static Pipe* pipes() { static Pipe* p = nullptr; if (!p) { HANDLE h = CreateFileMappingA(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE, 0, sizeof(Pipe) * 2 + 16, getenv("FAKE_PIPE")); p = (Pipe*)MapViewOfFile(h, FILE_MAP_ALL_ACCESS, 0, 0, 0); } return p; }
 static int seat() { return atoi(getenv("FAKE_SEAT")); }
 X void* s_ctor(Sync* s) { static void* t[4]; s->t = t; s->i = new Impl; return s; }
-X void s_dtor(Sync* s) { s->i->value.tidy(); s->i->words.tidy(); delete s->i; s->i = nullptr; }
+static int g_ended = 0;
+X int fake_ended() { return g_ended; }
+X void s_dtor(Sync* s) { ++g_ended; s->i->value.tidy(); s->i->words.tidy(); delete s->i; s->i = nullptr; }
 X void s_entity(Sync* s, uint32_t id, float lo, float hi, uint32_t res, Fn* f) { if (id != 1 || lo != 0 || hi != 1 || res != 16 || !f || !f->impl) die("add_entity"); s->i->value.take(f); if (f->impl) die("std::function not taken"); }
 X void s_value(Sync* s, uint32_t id, float v, bool first) { if (id != 1 || !first) die("update_entity"); s->i->v = v; }
 X void s_send(Sync* s, uint16_t id, const Span* w) {
@@ -74,4 +81,6 @@ X void s_connect(Sync* s, const void* a, const void* b) { if (a != (void*)0x55 |
 static void* g_listener; X void s_listen(void* dev) { g_listener = dev; }
 X void s_ready(Sync* s) { if (!g_listener) die("ready before listening"); s->i->ready = true; }
 X bool s_mp() { return !getenv("FAKE_SINGLE"); }
-X bool s_master() { return seat() == 0; }
+static volatile LONG* owner() { return (volatile LONG*)(pipes() + 2); }
+X void fake_owner(int s) { InterlockedExchange(owner(), s); }
+X bool s_master() { return seat() == *owner(); }

@@ -241,9 +241,9 @@ end
 -- ------------------------------------------------------------------ shared cockpit: which parameters travel between the two seats
 do
     local path = SCRIPTS .. "Systems/da20_link_params.txt"
-    -- the PFD's speed and altitude figures and both horizons: each seat works them out itself (tapes(), horizon() in g500.lua, right_horizon() in stby.lua)
+    -- the PFD's speed and altitude figures, ball and vertical speed, both horizons, standby airspeed, altimeter and compass: each seat works them out itself (tapes(), horizon() in g500.lua, right_horizon() in stby.lua)
     PFD_OWN = {}
-    for n in ("PFD_IAS PFD_IAS_TREND PFD_IAS_ONES PFD_IAS_T PFD_IAS_H PFD_IAS_DRUM PFD_IAS_COL PFD_ALT PFD_ALT_ABS PFD_ALT_NEG PFD_ALT_TENS PFD_ALT_H PFD_ALT_K PFD_ALT_TK PFD_ALTBUG_REL PFD_PITCH PFD_ROLL DA20_STBY_ATT_PITCH DA20_STBY_ATT_ROLL"):gmatch("%S+") do PFD_OWN[n] = true end
+    for n in ("PFD_IAS PFD_IAS_TREND PFD_IAS_ONES PFD_IAS_T PFD_IAS_H PFD_IAS_DRUM PFD_IAS_COL PFD_ALT PFD_ALT_ABS PFD_ALT_NEG PFD_ALT_TENS PFD_ALT_H PFD_ALT_K PFD_ALT_TK PFD_ALTBUG_REL PFD_PITCH PFD_ROLL DA20_STBY_ATT_PITCH DA20_STBY_ATT_ROLL PFD_VS PFD_ALT_TREND PFD_SLIP DA20_STBY_ASI DA20_STBY_ALT_100 DA20_STBY_ALT_1000 DA20_STBY_ALT_10000 DA20_COMPASS"):gmatch("%S+") do PFD_OWN[n] = true end
     -- the map picture of the G500 and the way it moves: each computer draws it itself (Systems/MFD/cells.lua, view.lua)
     for n in ("MFD_SX MFD_SY MFD_ROT MFD_UNR MFD_MX MFD_MY MFD_OX MFD_OY MFD_OWNR MFD_CARD MFD_CARDU MFD_TROT MFD_TUNR"):gmatch("%S+") do PFD_OWN[n] = true end
     function OWN_PICTURE(n) return PFD_OWN[n] or n:find("^MB%d+_") or n:find("^DA20_TXW_") end

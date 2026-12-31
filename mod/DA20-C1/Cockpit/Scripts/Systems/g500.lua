@@ -342,6 +342,10 @@ local function tapes()
     pset("PFD_ALT_K", drum(m, 1000, 20))
     pset("PFD_ALT_TK", drum(m, 10000, 20))
     pset("PFD_ALTBUG_REL", clamp(pget("PFD_ALTBUG") - alt, -250, 250))              -- (off the tape: half of the bug stays at its end)
+    local vs = pget("DA20_VS_FPM")
+    pset("PFD_VS", clamp(vs, -2000, 2000))
+    pset("PFD_ALT_TREND", clamp(vs * 0.1, -400, 400))          -- altitude in 6 s
+    pset("PFD_SLIP", clamp(pget("DA20_SLIP"), -1.6, 1.6))
 end
 
 -- ------------------------------------------------------------------ power, AHRS, air data computer. c: what the parts of the display share
@@ -415,7 +419,6 @@ local function attitude()
     if c.hmode == 2 then c.hd = c.trk_r; c.off = true_ and pget("DA20_MAGVAR") or 0 else c.hd = true_ and th or mh end
     pset("PFD_HMODE", c.hmode)
     set_vis("PFD_HTRUE", true_)
-    pset("PFD_SLIP", clamp(pget("DA20_SLIP"), -1.6, 1.6))
     local tr = c.hmode == 1 and turn_rate or 0
     pset("PFD_TURN", tr)
     pset("PFD_TURN_ARROW_R", tr > 4 and 1 or 0)
@@ -491,8 +494,6 @@ local function air_data()
     if vl_t <= 0 then vl_t = 0.2; reference_speeds() end
     split("PFD_ALTSEL", alt_bug)
     local vs = pget("DA20_VS_FPM")
-    pset("PFD_VS", clamp(vs, -2000, 2000))
-    pset("PFD_ALT_TREND", clamp(vs * 0.1, -400, 400))          -- altitude in 6 s
     pset("PFD_VSBUG", vs_bug)
     tset("PFD_VSBUG_TXT", vs_text(vs_bug))
     tset("PFD_VS_TXT", math.abs(vs) >= 100 and vs_text(vs) or " ")

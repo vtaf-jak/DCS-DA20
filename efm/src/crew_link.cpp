@@ -31,7 +31,7 @@ typedef socklen_t socklen_type;
 namespace da20 {
 namespace {
 constexpr uint32_t kMagic = 0x30324144;     // "DA20"
-constexpr uint8_t kVersion = 5;
+constexpr uint8_t kVersion = 7;
 enum : uint8_t { T_HELLO = 1, T_DATA = 2, T_BYE = 3 };
 constexpr size_t kMaxPacket = 1200;         // below any usual MTU: no fragments
 constexpr double kSlot = 1.0 / 30.0;        // state and changes 30 times a second
@@ -319,7 +319,7 @@ bool CrewLink::start(const std::string& modPath, const ParamApi& api) {
     if (!enabled_) { log("switched off in crew_link.txt"); return false; }
     if (!api_.ok()) { log("CockpitBase.dll functions missing: no shared cockpit"); return false; }
     if (!loadList(modPath + "/Cockpit/Scripts/Systems/da20_link_params.txt")) { log("da20_link_params.txt missing: no shared cockpit"); return false; }
-    connected_ = ever_ = false; peerToken_ = 0; netSeen_ = false; nextSock_ = 0; lastSend_ = -1e9; peer_ = udp_ = Addr{}; udpRx_ = udpBoth_ = udpLost_ = -1e9; window_ = 4000; candidates_.clear(); if (!upnp_) log("router: left alone (router = no in crew_link.txt)");
+    connected_ = ever_ = false; peerToken_ = 0; netSeen_ = false; nextSock_ = 0; lastSend_ = -1e9; peer_ = udp_ = Addr{}; udpRx_ = udpBoth_ = udpLost_ = udpTook_ = -1e9; udpPause_ = 20.0; peerDirect_ = false; window_ = 4000; candidates_.clear(); if (!upnp_) log("router: left alone (router = no in crew_link.txt)");
     nextHello_ = nextFind_ = nextSend_ = nextLog_ = 0; lastTick_ = -1; seq_ = 0; thrSeq_ = 0; thrAny_ = thrNew_ = false; mp_ = always_;
     resetSync();
     started_ = true;
@@ -332,7 +332,7 @@ void CrewLink::resetSync() {
     for (Item& it : items_) { it.have = false; it.ver = it.acked = it.sentVer = 0; it.sentAt = -1; it.rxAny = false; }
     for (Sent& s : ring_) { s.acked = true; s.items.clear(); }
     pCtlSeat_ = 0; pCtlVer_ = 0; inNew_ = false; moIn_ = moOut_ = 0;
-    rxAny_ = false; rxBits_ = 0; fmN_ = 0; fmNew_ = fmAny_ = false; thrAny_ = thrNew_ = false; budget_ = 0; peerFlying_ = false;
+    rxAny_ = false; rxBits_ = 0; fmN_ = 0; fmNew_ = fmAny_ = false; thrAny_ = thrNew_ = false; budget_ = 0; peerFlying_ = peerSure_ = false;
 }
 
 bool CrewLink::openSocket() {
@@ -496,7 +496,7 @@ void CrewLink::setConnected(double now, bool on, const char* why) {
         if (viaNet()) log("connected to the other seat through DCS"); else log("connected to the other seat at %s port %u", masked(peer_.ip).c_str(), peer_.port);
     } else {
         log("link ended: %s", why);
-        peerFlying_ = false; nextHello_ = now; nextFind_ = now;
+        peerFlying_ = peerSure_ = false; nextHello_ = now; nextFind_ = now;
         peerToken_ = 0; udpRx_ = udpBoth_ = -1e9; netHeard_ = false;
     }
 }
@@ -551,12 +551,18 @@ void CrewLink::onPacket(double now, const LinkSelf& self, const Addr& from, cons
 // the direct way as soon as it is proven in both directions, DCS's own when it falls silent
 void CrewLink::choosePath(double now) {
     if (viaNet()) {
-        if (udp_.ip && now - udpBoth_ < 2.5 && now - udpRx_ < 2.5 && now - udpLost_ > 20.0) {
-            peer_ = udp_;
+        // both have to use the same way: if the other one has changed to it and his packets come in, no waiting
+        const bool proven = udp_.ip && now - udpBoth_ < 1.2 && now - udpRx_ < 1.2;
+        if (proven && (now - udpLost_ > udpPause_ || (peerDirect_ && now - udpRx_ < 0.5))) {
+            peer_ = udp_; udpTook_ = now;
             log("the direct way works too (%s port %u): taking it", masked(peer_.ip).c_str(), peer_.port);
         }
     } else if (netReady() && netHeard_ && (now - udpRx_ > 1.5 || now - udpBoth_ > 3.5)) {
-        peer_ = Addr{kNetIp, 1}; udpLost_ = now; window_ = 4000;
+        udpPause_ = now - udpTook_ < 30.0 ? std::min(160.0, 2.0 * udpPause_) : 20.0;             // (it did not last: try less often)
+        peer_ = Addr{kNetIp, 1}; udpLost_ = now; window_ = 4000; peerDirect_ = false;
+        // what was sent directly and never confirmed is lost: it goes again at once and does not count as being on its way
+        for (Sent& s : ring_) if (!s.acked) s.bytes = 0;
+        for (Item& it : items_) if (it.acked != it.ver) it.sentAt = -1e9;
         log("nothing arrives directly any more: going on through DCS");
     }
 }
@@ -636,7 +642,7 @@ void CrewLink::onData(double now, const LinkSelf& self, const uint8_t* p, size_t
     else rxBits_ |= 1ull << (-d - 1);
     if (!fmAny_ || int32_t(seq - fmSeq_) > 0) {
         fmSeq_ = seq; fmAny_ = true;
-        peerFlying_ = flags & 1; pCtlSeat_ = ctlSeat; pCtlVer_ = ctlVer;
+        peerFlying_ = flags & 1; peerSure_ = flags & 8; peerDirect_ = flags & 16; pCtlSeat_ = ctlSeat; pCtlVer_ = ctlVer;
         if (haveIn) { std::memcpy(inBuf_, inp, sizeof inp); inNew_ = true; }
         if (fm) { std::memcpy(fmIn_, fm, size_t(nFm) * 4); fmN_ = nFm; fmNew_ = true; }
         if (haveMo && moIn_ - moOut_ < 32) motion_[moIn_++ & 31] = mo;
@@ -724,7 +730,7 @@ void CrewLink::sendData(double now, const LinkSelf& self, const float* fm, int n
         w.put(kMagic); w.put(kVersion); w.put(uint8_t(T_DATA)); w.put(peerToken_);
         const uint32_t seq = ++seq_;
         w.put(seq); w.put(rxTop_); w.put(rxBits_);
-        w.put(uint8_t((self.flying ? 1 : 0) | (rxAny_ ? 2 : 0) | (now - udpRx_ < 1.5 ? 4 : 0))); w.put(thrSeq_); w.put(thrVal_);
+        w.put(uint8_t((self.flying ? 1 : 0) | (rxAny_ ? 2 : 0) | (now - udpRx_ < 1.5 ? 4 : 0) | (self.sure ? 8 : 0) | (net ? 0 : 16))); w.put(thrSeq_); w.put(thrVal_);
         w.put(uint8_t(self.ctlSeat)); w.put(self.ctlVer);
         if (part == 0 && self.hold) { w.put(uint8_t(3)); w.bytes(self.in, sizeof self.in); }
         if (part == 0 && self.flying && nFm > 0 && nFm <= kFmMax && !slim_) { w.put(uint8_t(1)); w.put(uint8_t(nFm)); w.bytes(fm, size_t(nFm) * 4); }

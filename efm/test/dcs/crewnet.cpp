@@ -29,8 +29,11 @@ int main(int c, char** v) {
         void** t = dev ? *(void***)dev : nullptr;
         if (dev) { reinterpret_cast<void (*)(void*)>(t[7])(dev); reinterpret_cast<void (*)(void*, const void*, const void*)>(t[5])(dev, (void*)0x55, (void*)0x66); reinterpret_cast<void (*)(void*, int, float)>(t[4])(dev, 3001, 1); }
         set("DA20_LUA_ALIVE", 1); set("DA20_SEAT", seat + 1); set("DA20_IGNITION", 3); set("DA20_MIXTURE", 1); set("DA20_SW_BAT", seat == 0); set("DA20_FLAP_SW", seat == 0 ? 1 + mission : 0);
-        float data[500] = {0}; int up = 0;
+        float data[500] = {0}; int up = 0; double here = -1;
+        if (seat == 0) fn<void (*)(int)>(cb, "fake_owner")(0);
         for (int i = 0; i < 700; ++i) {
+            if (i == 400) here = get("DA20_LINK_HERE");
+            if (i == 420 && seat == 1 && linked) { fn<void (*)(int, float)>(dll, "ed_fm_set_command")(1672, 1.0f); fn<void (*)(int)>(cb, "fake_owner")(1); fn<void (*)(int, float)>(dll, "ed_fm_set_command")(10111, 0.0f); }
             atm(300, 286, 339, 1.19, 97770, 0, 0, 0); sim(0.01); draw(data, 500);
             if (dev && i % 2 == 0) { reinterpret_cast<void (*)(void*)>(t[6])(dev); ++up; }
             if (dev && linked && i % 5 == 0) reinterpret_cast<bool (*)(void*, uint8_t, uint8_t, void*)>(t[12])(dev, uint8_t(1 - seat), 1, (void*)0x77);
@@ -40,8 +43,10 @@ int main(int c, char** v) {
         std::printf("  seat %d mission %d: link mode %g, state %g, flap switch %g, rpm %.0f\n", seat, mission, get("DA20_LINK_MODE"), get("DA20_LINK_STATE"), get("DA20_FLAP_SW"), get("DA20_RPM"));
         if (linked) check(get("DA20_LINK_MODE") == (seat ? 2 : 1) && get("DA20_FLAP_SW") == 1 + mission, "linked through DCS, the right seat sees the left one's switch");
         else check(get("DA20_LINK_MODE") == 0, "no link, and nothing breaks");
+        if (linked) check(here == (seat ? 0 : 1) && get("DA20_LINK_HERE") == seat && get("DA20_LINK_FLY") == seat, "the right seat takes the controls: DCS's answer is followed on both sides");
         Sleep(seat ? 0 : 400);
         if (seat || !dev) { fn<void (*)()>(dll, "ed_fm_release")(); if (dev) destroy(dev); } else { destroy(dev); fn<void (*)()>(dll, "ed_fm_release")(); }   // (either order)
+        if (dev && !getenv("FAKE_NEWER") && !getenv("FAKE_LESS")) check(fn<int (*)()>(cb, "fake_ended")() == mission + 1, "the cockpit closes cleanly, the connection with it");
         Sleep(seat ? 1400 : 1000);
     }
     fn<void (*)()>(dll, "ed_module_release")();

@@ -146,6 +146,10 @@ DA20_C1 = {
         { id = "PassengerWeight", control = "spinbox", label = _("Passenger (right seat)"), defValue = 0,  min = 0,  max = 120, dimension = "kg", playerOnly = true,
           hint = _("0: empty seat. A second player counts with 80 kg if this is 0.") },
         { id = "BaggageWeight",   control = "spinbox", label = _("Baggage (20 kg at most)"), defValue = 0, min = 0,  max = 20,  dimension = "kg", playerOnly = true },
+        -- who may take the aircraft over with C in a shared cockpit (DCS's own option for its two-seaters)
+        { id = "NetCrewControlPriority", control = "comboList", label = _("Controls with two players"), playerOnly = true, defValue = -2, wCtrl = 150,
+          values = { { id = -2, dispName = _("Both may take them") }, { id = -1, dispName = _("Ask the other one") },
+                     { id = 0, dispName = _("Left seat first") }, { id = 1, dispName = _("Right seat first") } } },
     },
     Tasks = { aircraft_task(Transport) },
     DefaultTask = aircraft_task(Transport),

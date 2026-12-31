@@ -1,7 +1,8 @@
 // Two players in one DA20, offline: two processes, each with the whole flight model DLL code and the real cockpit scripts, joined by the
 // real network link over UDP (with packet loss). A piece of shared memory plays DCS: true position, the outside parts of the
 // aircraft, and who has the controls.   usage: crewtest <mod folder> [loss] [echo] [way]
-// way: udp (the direct link only), dcs (only DCS's own connection between the crew), both (DCS's first, the direct one is found too and then dies)
+// way: udp (the direct link only), dcs (only DCS's own connection between the crew), both (DCS's first, the direct one is found too and then dies),
+//      native (dcs, and DCS moves the aircraft to the computer of the player who presses C; it shows the right seat the left one's outside parts all the time)
 #include "../src/crew_link.h"
 #include <lua5.1/lua.hpp>
 #include <chrono>
@@ -42,6 +43,7 @@ struct Pipe { volatile unsigned head, tail; volatile double freeAt; struct { dou
 struct Shared {
     Pipe pipe[2]; volatile int dcs, udp; volatile double late, rate; volatile unsigned piped;      // pipe[k]: towards seat k
     volatile double ext[500]; volatile int owner; volatile int quit;
+    volatile int native, refuse; volatile double ownerAt;       // DCS hands the aircraft over (unless it refuses); when it did so last
     volatile double hand[2][3];                    // where the sticks of the two players stand
     volatile double pauseUntil;                    // the server has paused the game
     struct Side {
@@ -67,6 +69,8 @@ struct Shown { double w0 = 0, w1 = 0, t = -1; double to(double now, double (*f)(
     while (t < now) { const double u = f(t - 0.045); w1 += (u - DCS_D * w1 - DCS_K * w0) * 0.001; w0 += w1 * 0.001; t += 0.001; }
     return DCS_V * w1 + DCS_K * w0; } };
 
+// whose computer moves the aircraft, as this one has been told: the loser hears of it a little later
+static bool owns() { return !S->native || world() - S->ownerAt > 0.12 ? S->owner == me : true; }
 // DCS's own connection between the crew
 static bool pipeReady() { return S->dcs && S->side[1].joined; }
 static size_t pipeWaiting() { const Pipe& p = S->pipe[1 - me]; const double w = p.freeAt - world(); return w > 0 ? size_t(w * S->rate) : 0; }
@@ -80,7 +84,7 @@ static size_t pipeReceive(uint8_t* b, size_t max) {
     auto& q = p.q[p.tail & 511]; if (q.due > world()) return 0;
     const size_t n = q.n <= max ? q.n : 0; std::memcpy(b, q.b, n); __sync_synchronize(); p.tail = p.tail + 1; return n;
 }
-static const da20::CrewChannel g_pipe = {pipeReady, pipeSend, pipeReceive, pipeWaiting, [] { return "test"; }, [] { return -1; }};
+static const da20::CrewChannel g_pipe = {pipeReady, pipeSend, pipeReceive, pipeWaiting, [] { return "test"; }, [] { return S->native ? int(owns()) : -1; }};
 
 struct Dev { std::string name; lua_State* L; double dt, next; };
 static std::vector<Dev> g_dev;
@@ -130,11 +134,12 @@ static void game(const std::string& mod, double loss, bool echo, double joinAt) 
     const double DT = 0.006;
     double t = world(), tl = t; crewTestLink(loss, me == 0 || !S->udp ? 0 : 10309);
     S->side[me].joined = 1;
-    int lastReq = 0; double row = 0; Shown seeR, seeP;
+    int lastReq = 0; double row = 0, asked = 0; Shown seeR, seeP;
     while (!S->quit) {
         if (world() < S->pauseUntil) { std::this_thread::sleep_for(std::chrono::milliseconds(20)); t = tl = world(); continue; }
         const double w = world(), x = -50000 + 40 * w, z = 600000 + 20 * w;
-        const bool mine = S->owner == me; const double roll = mine ? trueRoll(w) : seeR.to(w, trueRoll), pitch = mine ? truePitch(w) : seeP.to(w, truePitch);
+        if (asked > 0 && w >= asked) { asked = 0; if (!S->refuse && S->owner != me) { S->ownerAt = w; S->owner = me; } }
+        const bool mine = owns(); const double roll = mine ? trueRoll(w) : seeR.to(w, trueRoll), pitch = mine ? truePitch(w) : seeP.to(w, truePitch);
         g_pitch = pitch; g_roll = roll;
         // DCS hands the stick of the player whose computer moves the aircraft to the other one's flight model
         if (!mine && w >= row) { row = w + 0.049; const int o = 1 - me; for (int i = 0; i < 3; ++i) ed_fm_set_command(2001 + i, float(S->hand[o][i])); ed_fm_set_command(2005, 1.0f); }
@@ -142,18 +147,24 @@ static void game(const std::string& mod, double loss, bool echo, double joinAt) 
         ed_fm_set_current_mass_state(720, 0, 0, 0, 1, 1, 1);
         ed_fm_set_surface(100, 100, 1, 0, 1, 0);
         ed_fm_set_current_state(0, 0, 0, 40, 0, 20, x, 300, z, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
-        ed_fm_set_current_state_body_axis(0, 0, 0, 44.7, -1.2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, pitch, roll, 0.03, 0);
+        // the computer that only watches gets speeds that do not quite fit the attitude: its own angle of attack and accelerations are nonsense
+        static double jx = 0, jy = 0, jz = 0, jn = 0; if (w >= jn) { jn = w + 0.05; auto u = [] { return 2.0 * std::rand() / RAND_MAX - 1.0; }; jx = mine ? 0 : 1.5 * u(); jy = mine ? 0 : 6 * u(); jz = mine ? 0 : 4 * u(); }
+        ed_fm_set_current_state_body_axis(0, 0, 0, 44.7 + jx, -1.2 + jy, jz, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, pitch, roll, 0.03, 0);
         while (t < w) { ed_fm_simulate(DT); t += DT; }
         while (tl < w) { tl += 0.01; for (auto& d : g_dev) if (tl >= d.next) { d.next = std::max(d.next + d.dt, tl - 0.05); call(d, "update"); } }
         // DCS: the player without the controls is shown the other one's outside parts (coarsely rounded, as measured)
-        if (S->owner != me) for (int i = 0; i < 500; ++i) data[i] = float(std::round(S->ext[i] * 2047) / 2047);
+        if (S->native ? me == 1 : S->owner != me) for (int i = 0; i < 500; ++i) data[i] = float(std::round(S->ext[i] * 2047) / 2047);
         ed_fm_set_draw_args_v2(data, 500);
-        if (S->owner == me) for (int i = 0; i < 500; ++i) S->ext[i] = data[i];
+        if (S->native ? me == 0 : S->owner == me) for (int i = 0; i < 500; ++i) S->ext[i] = data[i];
         auto& q = S->side[me];
         if (q.req != lastReq) {
             lastReq = q.req;
             const int c = q.name[0] && q.what != 'p' ? cmdId(q.name) : q.cmd;
-            if (q.what == 'c') {                                                 // a click or key of this player
+            if (q.what == 'c' && S->native && !std::strcmp(q.name, "crew_take")) {   // the key goes to DCS; the flight model of the left seat hears it at once, the other one only when it is let go
+                if (me == 0) ed_fm_set_command(1672, 1.0f);
+                ed_fm_set_command(10111, 0.0f); asked = w + 0.25; q.out = 1;
+            } else if (q.what == 's') { par(q.name)->n = q.val; par(q.name)->text = false; }
+            else if (q.what == 'c') {                                            // a click or key of this player
                 g_click[c] = q.val; int n = 0;
                 for (auto& d : g_dev) { lua_getglobal(d.L, "h_listens"); lua_pushinteger(d.L, c); lua_call(d.L, 1, 1); const bool l = lua_toboolean(d.L, -1); lua_pop(d.L, 1); if (l) { call(d, "SetCommand", c, q.val, 2); ++n; } }
                 q.out = n;
@@ -196,7 +207,7 @@ int main(int argc, char** argv) {
     const double loss = argc > 2 ? std::atof(argv[2]) : 0.0; const bool echo = argc > 3 && std::atoi(argv[3]);
     S = (Shared*)mmap(nullptr, sizeof(Shared), PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
     const std::string way = argc > 4 ? argv[4] : "udp";
-    S->dcs = way != "udp"; S->udp = way != "dcs"; S->late = argc > 5 ? std::atof(argv[5]) : 0.07; S->rate = argc > 6 ? std::atof(argv[6]) : 20000;
+    S->dcs = way != "udp"; S->udp = way != "dcs" && way != "native"; S->native = S->refuse = way == "native" || way == "nativeboth"; S->late = argc > 5 ? std::atof(argv[5]) : 0.07; S->rate = argc > 6 ? std::atof(argv[6]) : 20000;
     if (S->dcs) std::printf("DCS's own connection: %.0f ms, %.0f bytes a second; direct link: %s\n", S->late * 1000, double(S->rate), S->udp ? "yes" : "no");
     char full[4096]; if (!realpath(mod.c_str(), full)) return 2;
     g_epoch = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
@@ -290,6 +301,49 @@ int main(int argc, char** argv) {
         for (int i = 0; i < 60; ++i) { for (int s = 0; s < 2; ++s) { pfd = std::max(pfd, std::fabs(ask(s, 'a', ""))); stby = std::max(stby, std::fabs(ask(s, 'b', ""))); } apart = std::max(apart, std::fabs(ask(0, 'r', "") - ask(1, 'r', ""))); usleep(20000); }
         std::printf("       bank outside: up to %.1f deg between the seats; G500 off by up to %.1f, standby horizon %.1f deg\n", apart, pfd, stby);
         check(apart > 4 && pfd < 1.2 && stby < 3.0, "the horizons agree with the outside in both seats"); }
+    // speed, ball, the sideways force that swings the compass: steady and the same in both seats, whoever flies (the compass itself swings here: the aircraft rolls all the time)
+    auto steady = [&](const char* who) {
+        const char* n[] = {"DA20_STBY_ASI", "PFD_IAS", "DA20_NZ", "DA20_SLIP", "PFD_SLIP", "DA20_STALL_HORN"}; const double most[] = {0.6, 0.6, 0.02, 0.05, 0.05, 0.1}; bool ok = true; std::string text;
+        double jump[2][6] = {}, was[2][6], apart = 0; for (int s = 0; s < 2; ++s) for (int k = 0; k < 6; ++k) was[s][k] = P(s, n[k]);
+        for (int i = 0; i < 50; ++i) { usleep(40000); for (int s = 0; s < 2; ++s) for (int k = 0; k < 6; ++k) { const double x = P(s, n[k]); double d = std::fabs(x - was[s][k]); jump[s][k] = std::max(jump[s][k], d); was[s][k] = x; }
+            apart = std::max(apart, std::fabs(was[0][0] - was[1][0])); }
+        for (int k = 0; k < 6; ++k) { char b[90]; std::snprintf(b, sizeof b, "  %s %.2f / %.2f", n[k], jump[0][k], jump[1][k]); text += b; ok = ok && jump[0][k] < most[k] && jump[1][k] < most[k]; }
+        std::printf("       largest jumps, left / right:%s, airspeeds apart by up to %.1f kt\n", text.c_str(), apart); check(ok && apart < 1.0, who); };
+    steady("the left seat's computer flies: airspeed, compass and ball are steady in both seats");
+    if (S->native) {                                                             // so far DCS has refused. From here on it does what it is asked for
+        auto here = [&](int s) { return P(s, "DA20_LINK_HERE") == 1 && P(1 - s, "DA20_LINK_HERE") == 0 && P(s, "DA20_LINK_FLY") == 1 && P(1 - s, "DA20_LINK_FLY") == 0; };
+        auto engine = [&](const char* when) { const double a = P(0, "DA20_RPM"), b = P(1, "DA20_RPM"), f = P(0, "DA20_FUEL_KG"), g = P(1, "DA20_FUEL_KG");
+            std::printf("       %s: rpm %.0f / %.0f, fuel %.2f / %.2f kg, throttle %.2f / %.2f\n", when, a, b, f, g, P(0, "DA20_THROTTLE_POS"), P(1, "DA20_THROTTLE_POS"));
+            check(a > 1500 && near(a, b, 40) && near(f, g, 0.05) && P(0, "DA20_ENGINE_RUNNING") == 1 && P(1, "DA20_ENGINE_RUNNING") == 1, "one engine and one tank for both"); return a; };
+        S->refuse = 0; click(0, "crew_take", 1); wait(1.5); check(here(0), "the left seat has the aircraft and the controls");
+        click(1, "flap_switch", 0.5); wait(5.0); const double r0 = engine("before");
+        // right seat: DCS hands over the aircraft. While it does, nothing may jump
+        double lo = 1e9, hi = 0; click(1, "crew_take", 1);
+        for (int i = 0; i < 80; ++i) { for (int s = 0; s < 2; ++s) { const double r = P(s, "DA20_RPM"); lo = std::min(lo, r); hi = std::max(hi, r); } usleep(15000); }
+        std::printf("       rpm during the change: %.0f to %.0f\n", lo, hi); check(hi - lo < 60 && near(lo, r0, 60), "the engine runs on through the change");
+        check(here(1), "C: DCS hands the aircraft to the right seat's computer, and the controls go with it");
+        check(both("DA20_THROTTLE_POS", 0.75, 0.02) && both("DA20_FLAP_POS", 1.0 / 3.0, 0.02), "throttle and flaps stay where they were");
+        ask(0, 'e', "", 0.7, 2002); ask(1, 'e', "", 0.4, 2002); { const double t0 = world(); double r = 0; while (world() - t0 < 1 && r < 0.35) r = P(1, "DA20_STICK_ROLL"); std::printf("       his stick after %.0f ms\n", 1000 * (world() - t0)); check(world() - t0 < 0.1, "the right seat's own stick works at once"); }
+        wait(0.8); { double a = 9, z = -9; for (int i = 0; i < 60; ++i) { for (int s = 0; s < 2; ++s) { const double r = P(s, "DA20_STICK_ROLL"); a = std::min(a, r); z = std::max(z, r); } usleep(9000); } check(a > 0.37 && z < 0.43, "... stays where he holds it, and the left seat sees it (his own does nothing)"); }
+        ask(0, 'e', "", 0.0, 2002); ask(1, 'e', "", 0.0, 2002);
+        click(0, "flap_switch", 1.0); wait(9.0); check(both("DA20_FLAP_POS", 1.0, 0.02) && near(S->ext[9], 1.0, 0.02), "left seat sets flaps LDG: they move for both and for everybody outside");
+        click(1, "sw_strobe", 1); wait(1.0); { const bool on = both("DA20_SW_STROBE", 1); click(1, "sw_strobe", 0); wait(1.0); check(on && both("DA20_SW_STROBE", 0), "the right seat's switches still work"); }
+        click(0, "throttle_click", 0.5); wait(1.2); check(both("DA20_THROTTLE_POS", 0.5, 0.02), "the left seat may push the throttle with the mouse");
+        ask(1, 'e', "", -0.6, 2004); wait(1.5); check(both("DA20_THROTTLE_POS", 0.8, 0.02), "his lever takes it back (80 %)");
+        ask(0, 'p', "DA20_FUEL_KG"); click(0, "mixture_click", 0.0); wait(4.0); check(P(0, "DA20_COMBUSTION") < 0.05 && P(1, "DA20_COMBUSTION") < 0.05, "left seat pulls the mixture: the engine stops for both");
+        click(0, "mixture_click", 1.0); wait(4.0); check(P(0, "DA20_ENGINE_RUNNING") == 1 && P(1, "DA20_ENGINE_RUNNING") == 1, "... and pushed in again it runs on (the propeller still turned)"); wait(3.0); engine("after");
+        S->pauseUntil = world() + 3.5; wait(4.6); check(here(1), "after a pause everything stays with the right seat");
+        {   double pfd = 0, stby = 0; for (int i = 0; i < 60; ++i) { for (int s = 0; s < 2; ++s) { pfd = std::max(pfd, std::fabs(ask(s, 'a', ""))); stby = std::max(stby, std::fabs(ask(s, 'b', ""))); } usleep(20000); }
+            std::printf("       G500 off by up to %.1f, standby horizon %.1f deg\n", pfd, stby); check(pfd < 1.2 && stby < 3.0, "the horizons agree with the outside in both seats"); }
+        steady("the right seat's computer flies: airspeed, compass and ball are steady in both seats");
+        click(0, "crew_take", 1); wait(1.5); check(here(0) && both("DA20_THROTTLE_POS", 0.8, 0.02), "C in the left seat: aircraft and controls are back"); engine("back on the left");
+        // the mission wants the other player to agree
+        for (int s = 0; s < 2; ++s) ask(s, 's', "DA20_CTL_PRIO", 999); S->refuse = 1; click(1, "crew_take", 1); wait(1.5); check(here(0), "option 'ask the other one': C alone changes nothing");
+        S->ownerAt = world(); S->owner = 1; wait(1.2); check(here(1), "... he agrees: DCS hands over the aircraft, the controls follow");
+        S->ownerAt = world(); S->owner = 0; wait(1.2); check(here(0), "DCS gives the aircraft back without a key: the controls follow");
+        for (int s = 0; s < 2; ++s) ask(s, 's', "DA20_CTL_PRIO", 998); S->refuse = 0;
+        for (int k = 0; k < 6; ++k) { click(k & 1, "crew_take", 1); usleep(350000); } wait(1.5); check(here(1), "C again and again: the last one has both");
+    }
     // everything on the screens the same? Three looks: what is on its way at one moment differs, but nothing may stay different
     {   std::map<std::string, std::string> lasting; int n = 0, least = 1 << 30;
         for (int look = 0; look < 3; ++look) {
@@ -318,6 +372,9 @@ int main(int argc, char** argv) {
         click(1, "sw_strobe", 1); wait(1.0); const bool on = both("DA20_SW_STROBE", 1); click(1, "sw_strobe", 0); wait(1.0); check(on && both("DA20_SW_STROBE", 0), "... and the right seat's switches work");
         ask(0, 'u', "", 0); ask(1, 'u', "", 0); wait(32.0); check(!N(0) && !N(1) && P(1, "DA20_LINK_MODE") == 2, "direct link back: it is taken again");
         ask(1, 'u', "", 1); wait(4.0); check(N(0) && N(1), "only one direction of it dead: both go through DCS"); ask(1, 'u', "", 0);
+        // they gave it up at different moments. When one of them tries it again the other one has to come along, or they change to and fro for ever
+        { double t0 = world(); int split = 0, flips = 0; bool was = true; while (world() - t0 < 62.0) { const bool x = N(0), y = N(1); if (x != y) ++split; if (x != was) { ++flips; was = x; } usleep(100000); }
+          std::printf("       changes of way: %d, moments with different ways: %d\n", flips, split); check(!N(0) && !N(1) && flips == 1 && split < 6, "back again: both take it together and stay with it"); }
     }
     // interruption
     click(1, "trim_up", 1); wait(0.3); ask(0, 'l', "", 1.0); ask(1, 'l', "", 1.0); S->dcs = 0; wait(6.5);

@@ -26,3 +26,5 @@ EXPORTS
   "?NetCrewMemberUpdateStream@avDevice@cockpit@@UEAA_NEEAEAVStream@Mail@@@Z" = d_net
   "??_7avLuaDevice@cockpit@@6BccContextRelatedObject@1@@" = av_table DATA
   "fake_calls" = fake_calls
+  "fake_owner" = fake_owner
+  "fake_ended" = fake_ended

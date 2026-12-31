@@ -58,6 +58,9 @@ enum : int {
     CMD_DA20_BRAKE_L_AXIS = 10101, CMD_DA20_BRAKE_R_AXIS = 10102, CMD_DA20_BRAKE_BOTH_AXIS = 10103,
     CMD_DA20_BRAKE_L_ON = 10104, CMD_DA20_BRAKE_L_OFF = 10105, CMD_DA20_BRAKE_R_ON = 10106, CMD_DA20_BRAKE_R_OFF = 10107,
     CMD_DA20_THROTTLE_SET = 10110,   // value 0..1 from the clickable throttle in the cockpit
+    // C, "take the controls": DCS's own request goes out when the key is pressed (iCommandNetCrewRequestControl), ours when it is let go. Whichever is seen here
+    // first counts; it is not certain that a flight model gets to see DCS's.
+    CMD_NET_REQUEST = 1672, CMD_DA20_TAKE = 10111,
 };
 
 // ------------------------------------------------------------------------------------------
@@ -187,7 +190,9 @@ Param pi_fplMap{"DA20_FPL_MAP"}, pi_fplW{"DA20_FPL_W"}, pi_fplSeq{"DA20_FPL_WSEQ
 
 // shared cockpit (crew_link.h): seat from the scripts (1 left, 2 right, 0 not known); what the link tells them
 Param pi_ctlReq{"DA20_CTL_REQ"};           // counts the presses of "take the controls" (C)
+Param pi_ctlPrio{"DA20_CTL_PRIO"};         // NetCrewControlPriority of the mission + 1000 (0: not known)
 Param pi_seat{"DA20_SEAT"}, po_linkMode{"DA20_LINK_MODE"}, po_linkFly{"DA20_LINK_FLY"}, po_linkState{"DA20_LINK_STATE"};
+Param po_linkHere{"DA20_LINK_HERE"}, po_linkKey{"DA20_LINK_KEY"};      // this computer moves the aircraft; presses of C that came past the scripts
 
 Aircraft* g_ac = nullptr;
 RadioLink g_radio;
@@ -208,6 +213,10 @@ bool g_brakeKeyL = false, g_brakeKeyR = false;
 bool g_hotStartPending = false, g_hotStartAir = false, g_coldStartPending = false;
 double g_px = 0, g_py = 0, g_pz = 0, g_surfaceH = 0, g_vxw = 0, g_vyw = 0, g_vzw = 0;
 
+// What the air does to the instruments. The computer that only watches is shown the aircraft through a filter: speed and attitude do not fit together there,
+// so its own angle of attack and accelerations are wrong and airspeed, compass, ball and stall horn would jump about. It takes these from the one that flies.
+constexpr int kAirN = 11;
+struct AirSeen { double v[kAirN] = {0}; };
 // ---- shared cockpit ----
 CrewLink g_crew;
 struct Crew {
@@ -217,6 +226,9 @@ struct Crew {
     bool hold = true;                      // this player has the controls: his stick counts, here or, through the link, on the other computer
     int ctlSeat = 0; uint16_t ctlVer = 0;  // who has them, as agreed between the two (crew_link.h)
     double reqSeen = -1;                   // presses of the C key already answered
+    int key = 0; double keyAt = -1e9;      // presses that came from DCS's input directly
+    int dcs = -1; double askedAt = -1, gotAt = -1; bool told = false, mustAsk = false;                      // what DCS says about the aircraft (CrewLink::dcsMaster); C pressed, waiting for DCS
+    int priority = -99;                    // the mission's NetCrewControlPriority, for the log
     PilotInput stick; bool haveStick = false; double stickAt = -1;             // the other player's stick, while he has the controls
     double cmd[3] = {0, 0, 0}, fly[3] = {0, 0, 0}; bool flyOn = false;         // pitch, roll, yaw as he wants the aircraft to get them (follow.h), and as it gets them
     PilotInput shown;                      // where the controls stand on this computer
@@ -226,6 +238,7 @@ struct Crew {
     double takeT = -1e9;                   // when we got the controls
     double fromPitch = 0, fromRoll = 0, fromYaw = 0;
     bool thrSoft = false, thrMoved = false; double thrHold = 0, thrRef = 0;   // throttle carried over from the other player
+    AirSeen airTo, airNow;                 // (watching) speed, compass forces ... of the computer that flies: as last heard, and as shown
     PilotInput remote; bool haveRemote = false; double remoteAt = -1;
     unsigned axisCmds = 0; double nextNote = 0;
     double lastNow = -1;                   // the previous step
@@ -275,6 +288,12 @@ template <class F> void fmFields(Aircraft& a, PilotInput& in, F& f) {
     f(x.engine); f(x.magL); f(x.magR); f(x.mechPump); f(x.elecPump); f(x.generator); f(x.flapMotor); f(x.trimRunaway); f(x.pitotBlocked);
     f(x.staticBlocked); f(x.ahrs); f(x.adc); f(x.roughEngine);
     f(a.engine.magLFail); f(a.engine.magRFail); f(a.engine.mechPumpFail); f(a.engine.rough);
+}
+
+// ... the same of this aircraft
+static void airOf(Aircraft& a, double* (&f)[kAirN]) {
+    double* q[kAirN] = {&a.air.ias, &a.air.cas, &a.air.tas, &a.air.vsFilt, &a.alphaDeg, &a.slipBall, &a.nBody.x, &a.nBody.y, &a.nBody.z, &a.gForce, &a.stallHorn};
+    for (int i = 0; i < kAirN; ++i) f[i] = q[i];
 }
 
 Aircraft& ac() {
@@ -537,6 +556,12 @@ static void crewFollow(Aircraft& a, double now) {
         std::fclose(o);
     }
 }
+// who may take the controls, from the mission: -2 both, -1 the other one has to agree, 0 / 1 this seat may, the other one has to ask; -99 the mission does not say
+static int ctlPriority() {
+    if (g_c.priority > -99) return g_c.priority;
+    const int p = int(std::lround(g_bridge.get(pi_ctlPrio, 0.0)));
+    return p > 0 ? p - 1000 : -99;
+}
 // before the step: who has the controls, and the other player's newest state
 static void crewBefore(Aircraft& a) {
     Crew& c = g_c;
@@ -559,24 +584,39 @@ static void crewBefore(Aircraft& a) {
     // have changed hands after every pause.)
     if (c.lastNow >= 0 && now - c.lastNow > 0.5) {
         const double gap = now - c.lastNow - 0.02;
-        for (double* t : {&c.otherSince, &c.otherLast, &c.stickAt, &c.remoteAt, &c.takeT, &c.invAt}) if (*t > 0) *t = std::min(*t + gap, now);
+        for (double* t : {&c.otherSince, &c.otherLast, &c.stickAt, &c.remoteAt, &c.takeT, &c.invAt, &c.askedAt, &c.gotAt}) if (*t > 0) *t = std::min(*t + gap, now);
         g_crew.stoodStill(gap); g_follow.shift(gap);
         if (g_crew.connected()) g_crew.log("the game stood still for %.1f s", gap);
     }
     c.lastNow = now; ++c.steps;
     const bool was = c.flying, had = c.hold;
-    // DCS shows the player without the controls the outside parts of the other one, marker included
-    if (c.otherLast > 0 && now - c.otherLast < 0.7) { if (now - c.otherSince > 0.2) c.flying = false; }
+    // DCS says itself whose computer moves the aircraft, if the crew device is there (crew_net.h). It changes hands with C.
+    const int dcs = g_crew.dcsMaster();
+    if (dcs != c.dcs) { if (c.dcs >= 0 || dcs == 0) g_crew.log("DCS: the aircraft is moved %s", dcs == 1 ? "here" : dcs == 0 ? "by the other computer" : "by ... (not known any more)"); c.gotAt = c.dcs == 0 && dcs == 1 ? now : -1; c.dcs = dcs; }
+    if (dcs == 1) c.flying = true;
+    else if (g_crew.peerSure() || (dcs == 0 && g_crew.peerFlying())) c.flying = false;
+    // otherwise: DCS shows the right seat the outside parts of the left one, marker included, and the left one nothing
+    else if (c.otherLast > 0 && now - c.otherLast < 0.7) { if (now - c.otherSince > 0.2) c.flying = false; }
     else c.flying = !(g_crew.connected() && g_crew.peerFlying() && c.seat == 1 && c.otherLast < 0);   // (marker never seen: the left seat flies)
     if (c.flying != was) g_crew.log(c.flying ? "the aircraft is moved by this computer" : "the aircraft is moved by the other computer");
-    // the controls: the C key takes them, whichever computer moves the aircraft
-    const double req = b.get(pi_ctlReq, 0.0);
+    // the controls: the C key takes them, whichever computer moves the aircraft. DCS has got the same key and lets the aircraft follow
+    const double req = b.get(pi_ctlReq, 0.0) + c.key;
     if (c.reqSeen < 0 || req < c.reqSeen) c.reqSeen = req;
     if (g_crew.connected()) {
         const int d = int16_t(uint16_t(g_crew.peerCtlVer() - c.ctlVer));
         if (d > 0 || (d == 0 && c.ctlVer && g_crew.peerCtlSeat() < c.ctlSeat)) { c.ctlVer = g_crew.peerCtlVer(); c.ctlSeat = g_crew.peerCtlSeat(); }   // (both at once: the left seat)
         auto take = [&] { ++c.ctlVer; if (!c.ctlVer) c.ctlVer = 1; c.ctlSeat = c.seat; };
-        if (req > c.reqSeen + 0.5 && !c.hold) take();
+        if (req > c.reqSeen + 0.5 && !c.hold) {
+            // the mission may want the other player to agree: DCS asks him, and the controls follow when it has handed over the aircraft
+            const int p = ctlPriority();
+            c.mustAsk = c.dcs == 0 && (p == -1 || (p >= 0 && p != c.seat));
+            if (!c.mustAsk) take();
+            if (!c.flying) { c.askedAt = now; c.told = false; }
+        }
+        if (c.mustAsk && c.dcs == 1 && !c.hold) take();
+        // DCS has given the aircraft to this computer: the controls belong to it, whatever became of the key press
+        if (c.gotAt >= 0 && now - c.gotAt > 0.3) { if (c.dcs == 1 && !c.hold) take(); c.gotAt = -1; }
+        if (c.hold || (c.mustAsk && now - c.askedAt > 60.0)) { if (!c.hold) c.askedAt = -1; c.mustAsk = false; }
         // his stick has not been heard of for a while: nobody would be flying
         if (c.flying && !c.hold && c.stickAt > 0 && now - c.stickAt > 3.0) { g_crew.log("no stick from the other seat for 3 s"); take(); }
         c.hold = c.ctlVer ? c.ctlSeat == c.seat : c.flying;
@@ -592,6 +632,9 @@ static void crewBefore(Aircraft& a) {
     }
     if (!c.hold && had) c.stickAt = now;
     if (c.hold != had) g_crew.log(c.hold ? "this seat has the controls" : "the other seat has the controls");
+    if (!c.hold && !c.mustAsk) c.askedAt = -1;
+    if (c.askedAt > 0 && c.flying) { g_crew.log("DCS has handed over the aircraft %.0f ms after the controls: no delay for this seat any more", 1000.0 * (now - c.askedAt)); c.askedAt = -1; }
+    else if (c.askedAt > 0 && !c.told && !c.mustAsk && now - c.askedAt > 3.0) { c.told = true; g_crew.log("DCS keeps the aircraft on the other computer: this seat flies through the link"); }
     if (c.flying) c.haveRemote = false;
     float st[9];
     if (g_crew.takeInputs(st) && !c.hold) {
@@ -603,8 +646,10 @@ static void crewBefore(Aircraft& a) {
     if (c.hold) c.haveStick = false;
     float v[CrewLink::kFmMax], w[CrewLink::kFmMax];
     FmPack count{v}; fmFields(a, a.in, count);
-    if (g_crew.takeFm(w, count.n) && !c.flying) {
+    if (g_crew.takeFm(w, count.n + kAirN) && !c.flying) {
         FmUnpack u{w}; fmFields(a, c.remote, u);
+        for (int i = 0; i < kAirN; ++i) c.airTo.v[i] = w[count.n + i];
+        if (!c.haveRemote) c.airNow = c.airTo;
         c.haveRemote = true; c.remoteAt = now;
     }
     double t;
@@ -679,7 +724,7 @@ static void crewAfter(Aircraft& a) {
     if (!c.begun) return;
     const double now = linkNow();
     LinkSelf self;
-    self.seat = c.seat; self.x = g_px; self.y = g_py; self.z = g_pz; self.flying = c.flying;
+    self.seat = c.seat; self.x = g_px; self.y = g_py; self.z = g_pz; self.flying = c.flying; self.sure = c.dcs == 1;
     self.ctlSeat = c.ctlSeat; self.ctlVer = c.ctlVer; self.hold = c.hold;
     self.roll = float(a.env.roll); self.pitch = float(a.env.pitch);
     const PilotInput& p_ = c.shown;
@@ -700,6 +745,7 @@ static void crewAfter(Aircraft& a) {
     if (c.otherLast > 0) g_crew.noteMultiplayer();
     float v[CrewLink::kFmMax];
     FmPack p{v}; fmFields(a, a.in, p);
+    { double* f[kAirN]; airOf(a, f); for (int i = 0; i < kAirN; ++i) p(*f[i]); }
     const int before = c.mode;
     // the right seat keeps waiting for the left seat's systems through a short interruption
     c.mode = g_crew.connected() ? (c.seat == 1 ? 2 : 1) : (before == 2 && c.seat == 1 && g_crew.sinceLast(now) < 30.0 ? 2 : 0);
@@ -709,6 +755,7 @@ static void crewAfter(Aircraft& a) {
         c.nextNote = now + 0.25;
         g_bridge.set(po_linkMode, c.mode);
         g_bridge.set(po_linkFly, c.hold ? 1.0 : 0.0);
+        g_bridge.set(po_linkHere, c.flying ? 1.0 : 0.0); g_bridge.set(po_linkKey, c.key);
         // for the messages: 0 alone / not in multiplayer, 1 looking, 2 connected, 3 lost, 4 different versions
         const int st = g_crew.connected() ? 2 : (std::strcmp(g_crew.problem(), "different mod version") == 0 ? 4 : (g_crew.everConnected() ? 3 : (g_crew.multiplayer() ? 1 : 0)));
         g_bridge.set(po_linkState, st);
@@ -716,9 +763,9 @@ static void crewAfter(Aircraft& a) {
     static double nextMarker = 0;
     if (now >= nextMarker) {
         nextMarker = now + 30.0;
-        const int m = crewNet() ? crewNet()->master() : -1;
-        g_crew.log("marker in %.3f  stick commands %u, of them the other player's from DCS %u  controls here: %s  aircraft moved here: %s%s", c.markerIn, c.axisCmds, c.foreign,
-                   c.hold ? "yes" : "no", c.flying ? "yes" : "no", m < 0 ? "" : m ? " (DCS: yes)" : " (DCS: no)");
+        const int m = c.dcs;
+        g_crew.log("marker in %.3f  stick commands %u, of them the other player's from DCS %u  controls here: %s  aircraft moved here: %s%s  option %d", c.markerIn, c.axisCmds, c.foreign,
+                   c.hold ? "yes" : "no", c.flying ? "yes" : "no", m < 0 ? "" : m ? " (DCS: yes)" : " (DCS: no)", ctlPriority());
     }
 }
 
@@ -980,6 +1027,15 @@ DA20_EXPORT void ed_fm_simulate(double dt) {
     a.in.pitch = held.pitch; a.in.roll = held.roll; a.in.yaw = held.yaw;
     a.structHold = false;
     if (mirror) { a.impactCount = impacts; a.prop.strike = strike; a.canopyGone = canopyGone; a.matchDamage(); }
+    if (mirror) {                                                 // (they come 10 to 20 times a second: in between they move on smoothly)
+        double* f[kAirN]; airOf(a, f);
+        for (int i = 0; i < kAirN; ++i) {
+            const double tau = i >= 6 && i <= 8 ? 0.2 : 0.1;      // (forces on compass and horizon as late as the attitude DCS shows)
+            g_c.airNow.v[i] += (g_c.airTo.v[i] - g_c.airNow.v[i]) * (1.0 - std::exp(-dt / tau));
+            *f[i] = i == kAirN - 1 ? g_c.airTo.v[i] : g_c.airNow.v[i];
+        }
+        a.air.vsFpm = a.air.vsFilt;
+    }
     logGroundHeight(a, dt);
     writeCockpit(a);
     updateRadios(dt);
@@ -1051,6 +1107,10 @@ DA20_EXPORT void ed_fm_set_command(int command, float value) {
         case CMD_DA20_THROTTLE_SET:                               // the mouse on the throttle lever
             if (!g_c.hold && g_crew.connected()) g_crew.sendThrottle(clamp((double)value, 0.0, 1.0));   // ... of the player who does not have the controls
             else { g_throttle = clamp((double)value, 0.0, 1.0); g_c.thrSoft = false; }
+            break;
+        case CMD_NET_REQUEST: case CMD_DA20_TAKE:
+            if (linkNow() - g_c.keyAt > (command == CMD_DA20_TAKE ? 5.0 : 0.3)) ++g_c.key;             // (one press: both arrive, ours last)
+            g_c.keyAt = command == CMD_DA20_TAKE ? -1e9 : linkNow();
             break;
         case CMD_PITCH_UP_START: g_pitchKey = 1; break;
         case CMD_PITCH_DOWN_START: g_pitchKey = -1; break;
@@ -1306,6 +1366,7 @@ DA20_EXPORT void ed_fm_set_easy_flight(bool value) { (void)value; }
 DA20_EXPORT void ed_fm_set_property_numeric(const char* property_name, float value) {
     if (!property_name || !std::isfinite(value)) return;
     const std::string n = property_name;
+    if (n == "NetCrewControlPriority") g_c.priority = int(std::lround(value));
     if (n == "PilotWeight") g_load.pilot = value; else if (n == "PassengerWeight") g_load.right = value; else if (n == "BaggageWeight") g_load.bag = value;
 }
 DA20_EXPORT void ed_fm_set_property_string(const char* property_name, const char* value) { (void)property_name; (void)value; }
@@ -1326,7 +1387,7 @@ DA20_EXPORT void ed_fm_release() {
     g_bridge = Bridge();
     pi_cb.clear();
     // reset cached handles so the next aircraft re-resolves them
-    Param* all[] = {&pi_ctlReq, &pi_seat, &po_linkMode, &po_linkFly, &po_linkState, &pi_bat, &pi_gen, &pi_av, &pi_pump, &pi_prime, &pi_ign, &pi_mix, &pi_valve, &pi_altair, &pi_flapsw, &pi_trimsw,
+    Param* all[] = {&pi_ctlPrio, &po_linkHere, &po_linkKey, &pi_ctlReq, &pi_seat, &po_linkMode, &po_linkFly, &po_linkState, &pi_bat, &pi_gen, &pi_av, &pi_pump, &pi_prime, &pi_ign, &pi_mix, &pi_valve, &pi_altair, &pi_flapsw, &pi_trimsw,
                     &pi_park, &pi_nav, &pi_strobe, &pi_land, &pi_taxi, &pi_map, &pi_instlt, &pi_canopy, &pi_latch, &pi_baro, &pi_stbybaro, &pi_luaAlive,
                     &po_rpm, &po_map, &po_ff, &po_oilT, &po_oilP, &po_cht, &po_egt, &po_fuelP, &po_fuelQ, &po_busV, &po_avV, &po_amps,
                     &po_genFail, &po_lowFuel, &po_starter, &po_ias, &po_cas, &po_tas, &po_alt, &po_palt, &po_stbyAlt, &po_vs, &po_oat,
