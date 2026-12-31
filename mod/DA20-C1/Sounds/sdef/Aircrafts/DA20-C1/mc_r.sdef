@@ -1,0 +1,7 @@
+-- DA20-C1 cockpit sound: Morse letter R
+wave = "Effects/Aircrafts/DA20-C1/mc_r"
+gain = 0.45
+inner_radius = 2
+outer_radius = 30
+attack = 0.000
+release = 0.000

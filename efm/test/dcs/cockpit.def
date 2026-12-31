@@ -1,0 +1,28 @@
+LIBRARY CockpitBase.dll
+EXPORTS
+  "ed_cockpit_get_parameter_handle" = p_handle
+  "ed_cockpit_update_parameter_with_number" = p_num
+  "ed_cockpit_update_parameter_with_string" = p_txt
+  "ed_cockpit_parameter_value_to_number" = p_getn
+  "ed_cockpit_parameter_value_to_string" = p_gett
+  "??0avLuaDevice@cockpit@@QEAA@XZ" = d_ctor
+  "??1avLuaDevice@cockpit@@UEAA@XZ" = d_dtor
+  "??0avSyncable@cockpit@@QEAA@XZ" = s_ctor
+  "??1avSyncable@cockpit@@UEAA@XZ" = s_dtor
+  "?add_entity@avSyncable@cockpit@@QEAAXIMMIV?$function@$$A6AXIM@Z@std@@@Z" = s_entity
+  "?update_entity@avSyncable@cockpit@@QEAAXIM_N@Z" = s_value
+  "?send_message@avSyncable@cockpit@@QEAAXGV?$span@$$CBI$0?0@ed@@@Z" = s_send
+  "?set_message_handler@avSyncable@cockpit@@QEAAXV?$function@$$A6AXGV?$span@$$CBI$0?0@ed@@@Z@std@@@Z" = s_handler
+  "?net_sync@avSyncable@cockpit@@QEAA_NEEAEAVStream@Mail@@@Z" = s_stream
+  "?handle_connect_events@avSyncable@cockpit@@QEAAXAEBV?$basic_string@D@ed@@AEBV?$HeapVector@UDynamicParam@Graphics@@@@@Z" = s_connect
+  "?listen_multicrew_events@avSyncable@cockpit@@SAXPEAVavDevice@2@@Z" = s_listen
+  "?ready_to_sync@avSyncable@cockpit@@QEAAXXZ" = s_ready
+  "?is_multiplayer@avSyncable@cockpit@@SA_NXZ" = s_mp
+  "?is_fm_master@avSyncable@cockpit@@SA_NXZ" = s_master
+  "?SetCommand@avLuaDevice@cockpit@@UEAAXHM@Z" = d_command
+  "?OnCockpitEvent@avLuaDevice@cockpit@@UEAAXAEBV?$basic_string@D@ed@@AEBV?$HeapVector@UDynamicParam@Graphics@@@@@Z" = d_event
+  "?update@avLuaDevice@cockpit@@UEAAXXZ" = d_update
+  "?post_initialize@avDevice@cockpit@@UEAAXXZ" = d_postinit
+  "?NetCrewMemberUpdateStream@avDevice@cockpit@@UEAA_NEEAEAVStream@Mail@@@Z" = d_net
+  "??_7avLuaDevice@cockpit@@6BccContextRelatedObject@1@@" = av_table DATA
+  "fake_calls" = fake_calls

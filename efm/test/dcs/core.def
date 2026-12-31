@@ -1,0 +1,11 @@
+LIBRARY edCore.dll
+EXPORTS
+  "??0Identifier@Common@@QEAA@PEBD@Z" = f_ident
+  "?addIdentifier@Factory@Common@@QEAAXAEBVIdentifier@2@@Z" = f_addId
+  "?removeIdentifier@Factory@Common@@QEAAXAEBVIdentifier@2@@Z" = f_remId
+  "?getRegistry@@YAXPEAPEAVFactoryManager@Common@@@Z" = f_registry
+  "?addFactory@FactoryManager@Common@@IEAAXPEAVFactory@2@@Z" = f_addF
+  "?removeFactory@FactoryManager@Common@@QEAAXPEAVFactory@2@@Z" = f_remF
+  "ed_log" = f_log
+  "fake_create" = fake_create
+  "fake_destroy" = fake_destroy

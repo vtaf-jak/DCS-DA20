@@ -1,0 +1,22 @@
+-- cockpit device ids (order matters: keep in sync with tools/cockpit_spec.py)
+local count = 0
+local function counter() count = count + 1; return count end
+devices = {}
+devices["ELEC"] = counter()
+devices["ENGINE_CTRL"] = counter()
+devices["FLIGHT_CTRL"] = counter()
+devices["G500"] = counter()
+devices["STBY"] = counter()
+devices["GNS430"] = counter()
+devices["AUDIO_PANEL"] = counter()
+devices["XPDR"] = counter()
+devices["SOUNDS"] = counter()
+devices["CLOCK"] = counter()
+devices["SL40"] = counter()
+devices["ELT"] = counter()
+devices["DCS_ELEC"] = counter()     -- DCS's own radio devices (Systems/dcs_radio), driven by the flight model DLL
+devices["DCS_ICOM"] = counter()
+devices["DCS_COM1"] = counter()
+devices["DCS_COM2"] = counter()
+devices["AUTOSTART"] = counter()    -- automatic start and shutdown
+devices["CREW_NET"] = counter()     -- shared cockpit: DCS's own connection between the two seats (class in the flight model DLL)

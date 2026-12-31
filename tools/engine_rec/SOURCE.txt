@@ -1,0 +1,6 @@
+Engine recordings used by tools/gen_engine_sounds.py
+
+Original   "Small Plane (Cessna) Engine Start, Idle and Takeoff" by JLWSound, freesound.org/people/JLWSound/sounds/322321/
+Licence    Creative Commons 0 (public domain)
+Cut into   engine.wav (full power), engine-idle.wav, engine-start.wav by the FlightGear c172p project
+           (github.com/c172p-team/c172p, file "Thanks" lists the clips with their CC0 origin; the project itself is GPL-2.0)

@@ -1,0 +1,7 @@
+-- DA20-C1 cockpit sound: elt_sweep (swept tone of an ELT on 121.5 MHz, through the COM radio)
+wave = "Effects/Aircrafts/DA20-C1/elt_sweep"   -- relative to the Sounds folder
+gain = 1.00
+inner_radius = 2
+outer_radius = 30
+attack = 0.020
+release = 0.020

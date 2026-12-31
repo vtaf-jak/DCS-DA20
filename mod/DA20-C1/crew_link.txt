@@ -1,0 +1,17 @@
+# DA20-C1 shared cockpit (two players in one aircraft): settings. Normally there is nothing to do here.
+#
+# The two cockpits are connected through the DCS server, on every server and without any address. Both players need the same version of the mod.
+# If one of them hosts the session, or both are in the same home network, a direct connection is found too and used because it is quicker.
+# DA20_link.log in the mod folder says which one is in use.
+#
+# The lines below are only for the direct connection, for instance if the way through DCS stops working after a DCS update:
+#   * friend: the other player's address (also one of a VPN), on at least one side. With another port it is written like 203.0.113.5:10310
+#   * router = yes: the game opens UDP port 10309 on your router (UPnP) while you fly the DA20 in multiplayer and closes it afterwards.
+#   * direct = no: everything goes through DCS, no direct connection is looked for.
+
+friend =
+port = 10309
+router = no             # yes: open the port on the router
+direct = yes            # no: only through DCS
+shared_cockpit = yes    # no: every seat has its own cockpit, as before
+lag_help = yes          # flying from the seat whose computer does not move the aircraft: makes up for the slow way DCS shows it (no: plain stick)

@@ -1,0 +1,3637 @@
+{
+ "eye": [
+  0.1,
+  0.6,
+  -0.27
+ ],
+ "panel": {
+  "origin": [
+   0.745,
+   0.265,
+   0.0
+  ],
+  "u": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "v": [
+   0.20791169081775934,
+   0.9781476007338057,
+   0.0
+  ],
+  "n": [
+   -0.9781476007338057,
+   0.20791169081775934,
+   0.0
+  ],
+  "extent": {
+   "u0": -0.44,
+   "u1": 0.44,
+   "v0": -0.2,
+   "v1": 0.165
+  },
+  "tilt": 12.0,
+  "outline": [
+   [
+    -0.2,
+    0.433
+   ],
+   [
+    -0.1,
+    0.433
+   ],
+   [
+    -0.05,
+    0.428
+   ],
+   [
+    0.0,
+    0.415
+   ],
+   [
+    0.04,
+    0.391
+   ],
+   [
+    0.08,
+    0.352
+   ],
+   [
+    0.105,
+    0.316
+   ],
+   [
+    0.125,
+    0.276
+   ],
+   [
+    0.14,
+    0.232
+   ],
+   [
+    0.15,
+    0.183
+   ],
+   [
+    0.157,
+    0.112
+   ],
+   [
+    0.16,
+    0.0
+   ]
+  ]
+ },
+ "pfd": {
+  "u": -0.258,
+  "v": -0.027999999999999997,
+  "w": 0.099,
+  "h": 0.132
+ },
+ "mfd": {
+  "u": -0.14120000000000002,
+  "v": -0.027999999999999997,
+  "w": 0.099,
+  "h": 0.132
+ },
+ "g500_center": [
+  -0.2,
+  -0.037
+ ],
+ "boxes": {
+  "G500": {
+   "u": -0.2,
+   "v": -0.037,
+   "w": 0.254,
+   "h": 0.17
+  },
+  "GMA340": {
+   "u": 0.0145,
+   "v": 0.0365,
+   "w": 0.159,
+   "h": 0.033
+  },
+  "GNS430": {
+   "u": 0.0145,
+   "v": -0.0135,
+   "w": 0.159,
+   "h": 0.067
+  },
+  "SL40": {
+   "u": 0.0145,
+   "v": -0.0625,
+   "w": 0.159,
+   "h": 0.031
+  },
+  "GTX330": {
+   "u": 0.0145,
+   "v": -0.1,
+   "w": 0.159,
+   "h": 0.044
+  },
+  "HOBBS": {
+   "u": -0.371,
+   "v": -0.076,
+   "w": 0.054,
+   "h": 0.03
+  }
+ },
+ "displays": {
+  "PFD": {
+   "u": -0.258,
+   "v": -0.027999999999999997,
+   "w": 0.099,
+   "h": 0.132
+  },
+  "MFD": {
+   "u": -0.14120000000000002,
+   "v": -0.027999999999999997,
+   "w": 0.099,
+   "h": 0.132
+  },
+  "GNS": {
+   "u": 0.017896116504854356,
+   "v": -0.011941860465116277,
+   "w": 0.078,
+   "h": 0.046
+  },
+  "SL40": {
+   "u": 0.018435643564356438,
+   "v": -0.055561904761904764,
+   "w": 0.12,
+   "h": 0.0095
+  },
+  "GTX": {
+   "u": 0.02129145728643217,
+   "v": -0.09395932203389831,
+   "w": 0.08,
+   "h": 0.02
+  },
+  "HOBBS": {
+   "u": -0.371,
+   "v": -0.0755,
+   "w": 0.03,
+   "h": 0.0085
+  }
+ },
+ "plates": {
+  "strip": [
+   [
+    -0.405,
+    -0.2
+   ],
+   [
+    0.092,
+    -0.2
+   ],
+   [
+    0.092,
+    -0.13
+   ],
+   [
+    -0.405,
+    -0.13
+   ]
+  ],
+  "cbpanel": [
+   [
+    0.218,
+    0.036
+   ],
+   [
+    0.32,
+    0.036
+   ],
+   [
+    0.32,
+    0.004
+   ],
+   [
+    0.266,
+    0.004
+   ],
+   [
+    0.266,
+    -0.087
+   ],
+   [
+    0.405,
+    -0.087
+   ],
+   [
+    0.405,
+    -0.188
+   ],
+   [
+    0.218,
+    -0.188
+   ]
+  ],
+  "trimbox": [
+   [
+    -0.263,
+    0.058
+   ],
+   [
+    -0.207,
+    0.058
+   ],
+   [
+    -0.207,
+    0.09
+   ],
+   [
+    -0.263,
+    0.09
+   ]
+  ],
+  "limits": [
+   [
+    0.226,
+    0.04
+   ],
+   [
+    0.316,
+    0.04
+   ],
+   [
+    0.316,
+    0.085
+   ],
+   [
+    0.226,
+    0.085
+   ]
+  ],
+  "mute": [
+   [
+    -0.384,
+    0.025
+   ],
+   [
+    -0.338,
+    0.025
+   ],
+   [
+    -0.338,
+    0.048
+   ],
+   [
+    -0.384,
+    0.048
+   ]
+  ],
+  "accessory": [
+   [
+    -0.412,
+    -0.126
+   ],
+   [
+    -0.338,
+    -0.126
+   ],
+   [
+    -0.338,
+    -0.093
+   ],
+   [
+    -0.412,
+    -0.093
+   ]
+  ]
+ },
+ "vents": [
+  {
+   "u": -0.37,
+   "v": -0.018,
+   "r": 0.038
+  },
+  {
+   "u": 0.336,
+   "v": -0.043,
+   "r": 0.039
+  }
+ ],
+ "flap_box": {
+  "u": 0.028,
+  "v": -0.1515,
+  "w": 0.048,
+  "h": 0.041
+ },
+ "console": {
+  "x_front": 0.715,
+  "x_rear": 0.28,
+  "half_w": 0.072,
+  "y_front_top": 0.062,
+  "y_knee": -0.02,
+  "x_knee": 0.6,
+  "y_rear_top": -0.078
+ },
+ "seat": {
+  "zc": 0.278,
+  "path": [
+   [
+    0.535,
+    -0.275,
+    0.2,
+    0.0
+   ],
+   [
+    0.545,
+    -0.17,
+    0.2,
+    0.0
+   ],
+   [
+    0.515,
+    -0.118,
+    0.2,
+    0.012
+   ],
+   [
+    0.42,
+    -0.12,
+    0.2,
+    0.02
+   ],
+   [
+    0.28,
+    -0.135,
+    0.2,
+    0.026
+   ],
+   [
+    0.12,
+    -0.158,
+    0.198,
+    0.03
+   ],
+   [
+    0.0,
+    -0.175,
+    0.196,
+    0.03
+   ],
+   [
+    -0.075,
+    -0.16,
+    0.194,
+    0.024
+   ],
+   [
+    -0.125,
+    -0.06,
+    0.192,
+    0.03
+   ],
+   [
+    -0.19,
+    0.075,
+    0.19,
+    0.034
+   ],
+   [
+    -0.255,
+    0.21,
+    0.186,
+    0.032
+   ],
+   [
+    -0.315,
+    0.34,
+    0.18,
+    0.026
+   ],
+   [
+    -0.36,
+    0.445,
+    0.172,
+    0.014
+   ],
+   [
+    -0.385,
+    0.505,
+    0.165,
+    0.0
+   ]
+  ],
+  "pad": 0.048,
+  "seams": [
+   0.115,
+   0.27,
+   0.4,
+   0.64,
+   0.76,
+   0.875
+  ],
+  "crease": 0.509,
+  "panel": 0.58,
+  "stick": [
+   0.4,
+   0.065
+  ]
+ },
+ "anim": {
+  "stick_pitch": 340,
+  "stick_roll": 341,
+  "pedals": 342,
+  "brake_l": 343,
+  "brake_r": 344,
+  "canopy": 119,
+  "panel_light": 360,
+  "map_light": 285,
+  "flood_light": 286,
+  "led_dim": 287
+ },
+ "elements": [
+  {
+   "id": "EPU",
+   "kind": "rocker",
+   "dev": "ELEC",
+   "cmd": "sw_epu",
+   "arg": 98,
+   "u": -0.385,
+   "v": -0.163,
+   "hint": "External Power (no ground power cart in DCS: no effect)",
+   "label": "EPU",
+   "size": [
+    0.011,
+    0.019
+   ],
+   "color": "white"
+  },
+  {
+   "id": "PITOT",
+   "kind": "rocker",
+   "dev": "ELEC",
+   "cmd": "sw_pitot",
+   "arg": 99,
+   "u": -0.368,
+   "v": -0.163,
+   "hint": "Pulse Light",
+   "label": "PULSE",
+   "size": [
+    0.011,
+    0.019
+   ],
+   "color": "white"
+  },
+  {
+   "id": "LAND",
+   "kind": "rocker",
+   "dev": "ELEC",
+   "cmd": "sw_land",
+   "arg": 107,
+   "u": -0.351,
+   "v": -0.163,
+   "hint": "Landing Light",
+   "label": "LANDING",
+   "size": [
+    0.011,
+    0.019
+   ],
+   "color": "white"
+  },
+  {
+   "id": "TAXI",
+   "kind": "rocker",
+   "dev": "ELEC",
+   "cmd": "sw_taxi",
+   "arg": 108,
+   "u": -0.334,
+   "v": -0.163,
+   "hint": "Taxi Light",
+   "label": "TAXI",
+   "size": [
+    0.011,
+    0.019
+   ],
+   "color": "white"
+  },
+  {
+   "id": "NAV",
+   "kind": "rocker",
+   "dev": "ELEC",
+   "cmd": "sw_nav",
+   "arg": 105,
+   "u": -0.312,
+   "v": -0.163,
+   "hint": "Position (navigation) Lights",
+   "label": "POSITION",
+   "size": [
+    0.02,
+    0.019
+   ],
+   "color": "white"
+  },
+  {
+   "id": "STROBE",
+   "kind": "rocker",
+   "dev": "ELEC",
+   "cmd": "sw_strobe",
+   "arg": 106,
+   "u": -0.29,
+   "v": -0.163,
+   "hint": "Strobe Lights",
+   "label": "STROBE",
+   "size": [
+    0.011,
+    0.019
+   ],
+   "color": "white"
+  },
+  {
+   "id": "MAP",
+   "kind": "rocker",
+   "dev": "ELEC",
+   "cmd": "sw_map",
+   "arg": 97,
+   "u": -0.273,
+   "v": -0.163,
+   "hint": "Map / Flood Light",
+   "label": "MAP",
+   "size": [
+    0.011,
+    0.019
+   ],
+   "color": "white"
+  },
+  {
+   "id": "PRIME",
+   "kind": "rocker",
+   "dev": "ENGINE_CTRL",
+   "cmd": "sw_prime",
+   "arg": 104,
+   "u": -0.158,
+   "v": -0.163,
+   "hint": "Fuel Prime (high speed pump)",
+   "label": "FUEL PRIME",
+   "size": [
+    0.011,
+    0.019
+   ],
+   "color": "white"
+  },
+  {
+   "id": "BAT",
+   "kind": "rocker",
+   "dev": "ELEC",
+   "cmd": "sw_bat",
+   "arg": 100,
+   "u": -0.104,
+   "v": -0.163,
+   "hint": "Master BAT",
+   "label": "BAT",
+   "size": [
+    0.011,
+    0.019
+   ],
+   "color": "orange"
+  },
+  {
+   "id": "GEN",
+   "kind": "rocker",
+   "dev": "ELEC",
+   "cmd": "sw_gen",
+   "arg": 101,
+   "u": -0.092,
+   "v": -0.163,
+   "hint": "Master GEN",
+   "label": "GEN",
+   "size": [
+    0.011,
+    0.019
+   ],
+   "color": "orange"
+  },
+  {
+   "id": "AVMASTER",
+   "kind": "rocker",
+   "dev": "ELEC",
+   "cmd": "sw_avionics",
+   "arg": 102,
+   "u": -0.072,
+   "v": -0.163,
+   "hint": "Avionics Master",
+   "label": "AVIONIC MASTER",
+   "size": [
+    0.011,
+    0.019
+   ],
+   "color": "white"
+  },
+  {
+   "id": "FUELPUMP",
+   "kind": "rocker",
+   "dev": "ENGINE_CTRL",
+   "cmd": "sw_fuelpump",
+   "arg": 103,
+   "u": -0.05,
+   "v": -0.163,
+   "hint": "Fuel Pump (low speed)",
+   "label": "FUEL PUMP",
+   "size": [
+    0.011,
+    0.019
+   ],
+   "color": "white"
+  },
+  {
+   "id": "INSTLT",
+   "kind": "knob",
+   "dev": "ELEC",
+   "cmd": "inst_lt",
+   "arg": 109,
+   "u": -0.249,
+   "v": -0.163,
+   "hint": "Instrument / Panel Lights Dimmer",
+   "absolute": true,
+   "radius": 0.0075,
+   "style": "dimmer"
+  },
+  {
+   "id": "IGNITION",
+   "kind": "key",
+   "dev": "ENGINE_CTRL",
+   "cmd": "ignition",
+   "arg": 110,
+   "u": -0.201,
+   "v": -0.162,
+   "hint": "Ignition / Start (OFF-R-L-BOTH-START)",
+   "positions": 5
+  },
+  {
+   "id": "FLAPS",
+   "kind": "switch3",
+   "dev": "FLIGHT_CTRL",
+   "cmd": "flap_switch",
+   "arg": 111,
+   "u": 0.032,
+   "v": -0.1515,
+   "hint": "Flaps (left click: extend, right click: retract)",
+   "travel": 0.0135
+  },
+  {
+   "id": "FLAP_LT_CRUISE",
+   "kind": "lamp",
+   "arg": 331,
+   "param": "DA20_FLAP_LT_CRUISE",
+   "color": "green",
+   "u": 0.073,
+   "v": -0.138,
+   "d": 0.006,
+   "label": "CRUISE"
+  },
+  {
+   "id": "FLAP_LT_TO",
+   "kind": "lamp",
+   "arg": 332,
+   "param": "DA20_FLAP_LT_TO",
+   "color": "amber",
+   "u": 0.073,
+   "v": -0.14850000000000002,
+   "d": 0.006,
+   "label": "T/O"
+  },
+  {
+   "id": "FLAP_LT_LDG",
+   "kind": "lamp",
+   "arg": 333,
+   "param": "DA20_FLAP_LT_LDG",
+   "color": "amber",
+   "u": 0.073,
+   "v": -0.159,
+   "d": 0.006,
+   "label": "LDG"
+  },
+  {
+   "id": "ANN_PRIME",
+   "kind": "lamp",
+   "arg": 336,
+   "param": "DA20_ANN_PRIME",
+   "color": "amber",
+   "u": -0.139,
+   "v": -0.163,
+   "d": 0.0065,
+   "label": "PRIME"
+  },
+  {
+   "id": "ANN_GEN",
+   "kind": "light",
+   "arg": 334,
+   "param": "DA20_LAMP_GEN",
+   "color": "red",
+   "u": -0.1975,
+   "v": 0.0745,
+   "size": [
+    0.0086,
+    0.0275
+   ],
+   "label": "GEN",
+   "housing": 1
+  },
+  {
+   "id": "ANN_CANOPY",
+   "kind": "light",
+   "arg": 335,
+   "param": "DA20_LAMP_CANOPY",
+   "color": "red",
+   "u": -0.1889,
+   "v": 0.0745,
+   "size": [
+    0.0086,
+    0.0275
+   ],
+   "label": "CANOPY",
+   "housing": 1
+  },
+  {
+   "id": "ANN_START",
+   "kind": "light",
+   "arg": 338,
+   "param": "DA20_LAMP_START",
+   "color": "red",
+   "u": -0.1729,
+   "v": 0.0745,
+   "size": [
+    0.0086,
+    0.0275
+   ],
+   "label": "START",
+   "housing": 2
+  },
+  {
+   "id": "ANN_EPU",
+   "kind": "light",
+   "arg": 337,
+   "param": "DA20_LAMP_EPU",
+   "color": "amber",
+   "u": -0.1643,
+   "v": 0.0745,
+   "size": [
+    0.0086,
+    0.0275
+   ],
+   "label": "EPU",
+   "housing": 2
+  },
+  {
+   "id": "TRIM_IND",
+   "kind": "trimbar",
+   "arg": 330,
+   "param": "DA20_TRIM_IND",
+   "pwr_arg": 339,
+   "pwr_param": "DA20_TRIM_IND_PWR",
+   "u": -0.216,
+   "v": 0.074,
+   "size": [
+    0.004,
+    0.026
+   ]
+  },
+  {
+   "id": "CB_ENG_INST",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_eng_inst",
+   "arg": 122,
+   "u": 0.232,
+   "v": 0.011,
+   "hint": "Circuit Breaker CHT AMP, 2 A (left click: pull, right click: push in)",
+   "label": "CHT|AMP",
+   "amp": "2",
+   "row": 0
+  },
+  {
+   "id": "CB_FUEL_PRESS",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_fuel_press",
+   "arg": 278,
+   "u": 0.2565,
+   "v": 0.011,
+   "hint": "Circuit Breaker FUEL PRESS OIL PRESS, 2 A (left click: pull, right click: push in)",
+   "label": "FUEL PRESS|OIL PRESS",
+   "amp": "2",
+   "row": 0
+  },
+  {
+   "id": "CB_STARTER",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_starter",
+   "arg": 126,
+   "u": 0.281,
+   "v": 0.011,
+   "hint": "Circuit Breaker START, 5 A (left click: pull, right click: push in)",
+   "label": "START",
+   "amp": "5",
+   "row": 0
+  },
+  {
+   "id": "CB_EGT",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_egt",
+   "arg": 279,
+   "u": 0.3055,
+   "v": 0.011,
+   "hint": "Circuit Breaker EGT OIL TEMP, 2 A (left click: pull, right click: push in)",
+   "label": "EGT|OIL TEMP",
+   "amp": "2",
+   "row": 0
+  },
+  {
+   "id": "CBD_1",
+   "kind": "cb_blank",
+   "u": 0.231,
+   "v": -0.0175,
+   "label": "",
+   "row": 1
+  },
+  {
+   "id": "CBD_2",
+   "kind": "cb_blank",
+   "u": 0.2535,
+   "v": -0.0175,
+   "label": "AUTOPILOT",
+   "row": 1
+  },
+  {
+   "id": "CB_TAS",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_tas",
+   "arg": 276,
+   "u": 0.231,
+   "v": -0.045,
+   "hint": "Circuit Breaker TAS, 3 A (left click: pull, right click: push in)",
+   "label": "TAS",
+   "amp": "3",
+   "row": 2
+  },
+  {
+   "id": "CB_COOLING",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_cooling",
+   "arg": 277,
+   "u": 0.2535,
+   "v": -0.045,
+   "hint": "Circuit Breaker EQUIP COOLING, 1 A (left click: pull, right click: push in)",
+   "label": "EQUIP|COOLING",
+   "amp": "1",
+   "row": 2
+  },
+  {
+   "id": "CB_AVIONICS",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_avionics",
+   "arg": 127,
+   "u": 0.231,
+   "v": -0.0725,
+   "hint": "Circuit Breaker MASTER, 20 A (left click: pull, right click: push in)",
+   "label": "MASTER",
+   "amp": "20",
+   "row": 3
+  },
+  {
+   "id": "CB_MASTER_CTRL",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_master_ctrl",
+   "arg": 272,
+   "u": 0.2535,
+   "v": -0.0725,
+   "hint": "Circuit Breaker MASTER CONTROL, 2 A (left click: pull, right click: push in)",
+   "label": "MASTER|CONTROL",
+   "amp": "2",
+   "row": 3
+  },
+  {
+   "id": "CB_AUDIO",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_audio",
+   "arg": 130,
+   "u": 0.232,
+   "v": -0.1085,
+   "hint": "Circuit Breaker ICS, 5 A (left click: pull, right click: push in)",
+   "label": "ICS",
+   "amp": "5",
+   "row": 4
+  },
+  {
+   "id": "CB_COM1",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_com1",
+   "arg": 273,
+   "u": 0.2592,
+   "v": -0.1085,
+   "hint": "Circuit Breaker COM 1, 10 A (left click: pull, right click: push in)",
+   "label": "COM 1",
+   "amp": "10",
+   "row": 4
+  },
+  {
+   "id": "CB_COM_NAV",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_com_nav",
+   "arg": 128,
+   "u": 0.2864,
+   "v": -0.1085,
+   "hint": "Circuit Breaker GPS/NAV 1, 7.5 A (left click: pull, right click: push in)",
+   "label": "GPS/NAV|1",
+   "amp": "7.5",
+   "row": 4
+  },
+  {
+   "id": "CB_COM2",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_com2",
+   "arg": 274,
+   "u": 0.3136,
+   "v": -0.1085,
+   "hint": "Circuit Breaker COM 2, 10 A (left click: pull, right click: push in)",
+   "label": "COM 2",
+   "amp": "10",
+   "row": 4
+  },
+  {
+   "id": "CB_XPDR",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_xpdr",
+   "arg": 129,
+   "u": 0.3408,
+   "v": -0.1085,
+   "hint": "Circuit Breaker ATC, 5 A (left click: pull, right click: push in)",
+   "label": "ATC",
+   "amp": "5",
+   "row": 4
+  },
+  {
+   "id": "CB_AH",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_ah",
+   "arg": 275,
+   "u": 0.368,
+   "v": -0.1085,
+   "hint": "Circuit Breaker AH, 2 A (left click: pull, right click: push in)",
+   "label": "AH",
+   "amp": "2",
+   "row": 4
+  },
+  {
+   "id": "CBD_3",
+   "kind": "cb_blank",
+   "u": 0.3952,
+   "v": -0.1085,
+   "label": "PITOT",
+   "row": 4
+  },
+  {
+   "id": "CB_BATTERY",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_battery",
+   "arg": 270,
+   "u": 0.232,
+   "v": -0.1405,
+   "hint": "Circuit Breaker BATTERY, 50 A (left click: pull, right click: push in)",
+   "label": "BATTERY",
+   "amp": "50",
+   "row": 5
+  },
+  {
+   "id": "CB_GEN",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_gen",
+   "arg": 120,
+   "u": 0.2592,
+   "v": -0.1405,
+   "hint": "Circuit Breaker GEN, 50 A (left click: pull, right click: push in)",
+   "label": "GEN",
+   "amp": "50",
+   "row": 5
+  },
+  {
+   "id": "CB_GEN_CONTROL",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_gen_control",
+   "arg": 271,
+   "u": 0.2864,
+   "v": -0.1405,
+   "hint": "Circuit Breaker GEN CONTROL, 2 A (left click: pull, right click: push in)",
+   "label": "GEN|CONTROL",
+   "amp": "2",
+   "row": 5
+  },
+  {
+   "id": "CBD_4",
+   "kind": "cb_blank",
+   "u": 0.3136,
+   "v": -0.1405,
+   "label": "TURN|&|SLIP",
+   "row": 5
+  },
+  {
+   "id": "CB_PFD",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_pfd",
+   "arg": 121,
+   "u": 0.3408,
+   "v": -0.1405,
+   "hint": "Circuit Breaker PFD, 7.5 A (left click: pull, right click: push in)",
+   "label": "PFD",
+   "amp": "7.5",
+   "row": 5
+  },
+  {
+   "id": "CB_ADC",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_adc",
+   "arg": 281,
+   "u": 0.368,
+   "v": -0.1405,
+   "hint": "Circuit Breaker ADC, 5 A (left click: pull, right click: push in)",
+   "label": "ADC",
+   "amp": "5",
+   "row": 5
+  },
+  {
+   "id": "CB_AHRS",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_ahrs",
+   "arg": 282,
+   "u": 0.3952,
+   "v": -0.1405,
+   "hint": "Circuit Breaker AHRS, 5 A (left click: pull, right click: push in)",
+   "label": "AHRS",
+   "amp": "5",
+   "row": 5
+  },
+  {
+   "id": "CB_FLAPS",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_flaps",
+   "arg": 124,
+   "u": 0.232,
+   "v": -0.1725,
+   "hint": "Circuit Breaker FLAPS, 5 A (left click: pull, right click: push in)",
+   "label": "FLAPS",
+   "amp": "5",
+   "row": 6
+  },
+  {
+   "id": "CB_TRIM",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_trim",
+   "arg": 125,
+   "u": 0.2592,
+   "v": -0.1725,
+   "hint": "Circuit Breaker TRIM, 3 A (left click: pull, right click: push in)",
+   "label": "TRIM",
+   "amp": "3",
+   "row": 6
+  },
+  {
+   "id": "CB_FUEL_QTY",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_fuel_qty",
+   "arg": 280,
+   "u": 0.2864,
+   "v": -0.1725,
+   "hint": "Circuit Breaker FUEL QTY, 2 A (left click: pull, right click: push in)",
+   "label": "FUEL QTY",
+   "amp": "2",
+   "row": 6
+  },
+  {
+   "id": "CB_FUEL_PUMP",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_fuel_pump",
+   "arg": 123,
+   "u": 0.3136,
+   "v": -0.1725,
+   "hint": "Circuit Breaker FUEL PUMP, 10 A (left click: pull, right click: push in)",
+   "label": "FUEL|PUMP",
+   "amp": "10",
+   "row": 6
+  },
+  {
+   "id": "CB_LAND_LT",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_land_lt",
+   "arg": 133,
+   "u": 0.3408,
+   "v": -0.1725,
+   "hint": "Circuit Breaker LANDING, 5 A (left click: pull, right click: push in)",
+   "label": "LANDING",
+   "amp": "5",
+   "row": 6
+  },
+  {
+   "id": "CB_TAXI_LT",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_taxi_lt",
+   "arg": 134,
+   "u": 0.368,
+   "v": -0.1725,
+   "hint": "Circuit Breaker TAXI/MAP ACL, 7.5 A (left click: pull, right click: push in)",
+   "label": "TAXI/MAP|ACL",
+   "amp": "7.5",
+   "row": 6
+  },
+  {
+   "id": "CB_INST_LT",
+   "kind": "cb",
+   "dev": "ELEC",
+   "cmd": "cb_inst_lt",
+   "arg": 135,
+   "u": 0.3952,
+   "v": -0.1725,
+   "hint": "Circuit Breaker INST LT NAV LT, 5 A (left click: pull, right click: push in)",
+   "label": "INST LT|NAV LT",
+   "amp": "5",
+   "row": 6
+  },
+  {
+   "id": "PFD_HDG",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "pfd_hdg",
+   "arg": 140,
+   "u": -0.31920000000000004,
+   "v": -0.046,
+   "hint": "G500 PFD HDG key",
+   "label": "HDG",
+   "size": [
+    0.009,
+    0.0048
+   ]
+  },
+  {
+   "id": "PFD_CRS",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "pfd_crs",
+   "arg": 141,
+   "u": -0.31920000000000004,
+   "v": -0.0582,
+   "hint": "G500 PFD CRS key",
+   "label": "CRS",
+   "size": [
+    0.009,
+    0.0048
+   ]
+  },
+  {
+   "id": "PFD_ALT",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "pfd_alt",
+   "arg": 142,
+   "u": -0.31920000000000004,
+   "v": -0.0704,
+   "hint": "G500 PFD ALT key",
+   "label": "ALT",
+   "size": [
+    0.009,
+    0.0048
+   ]
+  },
+  {
+   "id": "PFD_VS",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "pfd_vs",
+   "arg": 143,
+   "u": -0.31920000000000004,
+   "v": -0.0826,
+   "hint": "G500 PFD V/S key",
+   "label": "V/S",
+   "size": [
+    0.009,
+    0.0048
+   ]
+  },
+  {
+   "id": "PFD_BARO",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "pfd_baro",
+   "arg": 144,
+   "u": -0.31920000000000004,
+   "v": -0.0948,
+   "hint": "G500 PFD BARO key",
+   "label": "BARO",
+   "size": [
+    0.009,
+    0.0048
+   ]
+  },
+  {
+   "id": "PFD_KNOB",
+   "kind": "knob",
+   "dev": "G500",
+   "cmd": "pfd_knob",
+   "arg": 145,
+   "u": -0.3066,
+   "v": -0.1136,
+   "hint": "G500 PFD knob (turn)",
+   "radius": 0.0068
+  },
+  {
+   "id": "PFD_KNOB_PUSH",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "pfd_knob_push",
+   "arg": 146,
+   "u": -0.3066,
+   "v": -0.1136,
+   "w": 0.01,
+   "hint": "G500 PFD knob (push: sync)",
+   "size": [
+    0.0055,
+    0.0055
+   ],
+   "cap": true
+  },
+  {
+   "id": "PFD_SK1",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "pfd_sk1",
+   "arg": 147,
+   "u": -0.2924,
+   "v": -0.11149999999999999,
+   "hint": "G500 PFD soft key 1",
+   "size": [
+    0.0097,
+    0.0068
+   ]
+  },
+  {
+   "id": "PFD_SK2",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "pfd_sk2",
+   "arg": 148,
+   "u": -0.2746,
+   "v": -0.11149999999999999,
+   "hint": "G500 PFD soft key 2",
+   "size": [
+    0.0097,
+    0.0068
+   ]
+  },
+  {
+   "id": "PFD_SK3",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "pfd_sk3",
+   "arg": 149,
+   "u": -0.2574,
+   "v": -0.11149999999999999,
+   "hint": "G500 PFD soft key 3",
+   "size": [
+    0.0097,
+    0.0068
+   ]
+  },
+  {
+   "id": "PFD_SK4",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "pfd_sk4",
+   "arg": 150,
+   "u": -0.2401,
+   "v": -0.11149999999999999,
+   "hint": "G500 PFD soft key 4",
+   "size": [
+    0.0097,
+    0.0068
+   ]
+  },
+  {
+   "id": "PFD_SK5",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "pfd_sk5",
+   "arg": 151,
+   "u": -0.2227,
+   "v": -0.11149999999999999,
+   "hint": "G500 PFD soft key 5",
+   "size": [
+    0.0097,
+    0.0068
+   ]
+  },
+  {
+   "id": "MFD_RNG_UP",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "mfd_rng_up",
+   "arg": 152,
+   "u": -0.08120000000000001,
+   "v": -0.0438,
+   "hint": "G500 RNG up (zoom out)",
+   "label": "^",
+   "size": [
+    0.0086,
+    0.0058
+   ],
+   "rocker": "top"
+  },
+  {
+   "id": "MFD_RNG_DN",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "mfd_rng_dn",
+   "arg": 153,
+   "u": -0.08120000000000001,
+   "v": -0.0566,
+   "hint": "G500 RNG down (zoom in)",
+   "label": "v",
+   "size": [
+    0.0086,
+    0.0058
+   ],
+   "rocker": "bottom"
+  },
+  {
+   "id": "MFD_MENU",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "mfd_menu",
+   "arg": 154,
+   "u": -0.08120000000000001,
+   "v": -0.06889999999999999,
+   "hint": "G500 MENU key",
+   "label": "MENU",
+   "size": [
+    0.009,
+    0.0048
+   ]
+  },
+  {
+   "id": "MFD_CLR",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "mfd_clr",
+   "arg": 155,
+   "u": -0.08120000000000001,
+   "v": -0.08109999999999999,
+   "hint": "G500 CLR key",
+   "label": "CLR",
+   "size": [
+    0.009,
+    0.0048
+   ]
+  },
+  {
+   "id": "MFD_ENT",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "mfd_ent",
+   "arg": 156,
+   "u": -0.08120000000000001,
+   "v": -0.0933,
+   "hint": "G500 ENT key",
+   "label": "ENT",
+   "size": [
+    0.009,
+    0.0048
+   ]
+  },
+  {
+   "id": "MFD_KNOB",
+   "kind": "knob",
+   "dev": "G500",
+   "cmd": "mfd_knob",
+   "arg": 157,
+   "u": -0.09340000000000001,
+   "v": -0.1136,
+   "hint": "G500 large MFD knob (page group / cursor field)",
+   "radius": 0.0068
+  },
+  {
+   "id": "MFD_KNOB_IN",
+   "kind": "knob",
+   "dev": "G500",
+   "cmd": "mfd_knob_in",
+   "arg": 165,
+   "u": -0.09340000000000001,
+   "v": -0.1136,
+   "w": 0.01,
+   "hint": "G500 small MFD knob (page / value)",
+   "radius": 0.0042
+  },
+  {
+   "id": "MFD_KNOB_PUSH",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "mfd_knob_push",
+   "arg": 158,
+   "u": -0.09340000000000001,
+   "v": -0.1136,
+   "w": 0.018,
+   "hint": "G500 small MFD knob push (cursor on / off)",
+   "size": [
+    0.0035,
+    0.0035
+   ],
+   "cap": true
+  },
+  {
+   "id": "MFD_SK1",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "mfd_sk1",
+   "arg": 159,
+   "u": -0.17700000000000002,
+   "v": -0.11149999999999999,
+   "hint": "G500 MFD soft key 1",
+   "size": [
+    0.0097,
+    0.0068
+   ]
+  },
+  {
+   "id": "MFD_SK2",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "mfd_sk2",
+   "arg": 160,
+   "u": -0.16,
+   "v": -0.11149999999999999,
+   "hint": "G500 MFD soft key 2",
+   "size": [
+    0.0097,
+    0.0068
+   ]
+  },
+  {
+   "id": "MFD_SK3",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "mfd_sk3",
+   "arg": 161,
+   "u": -0.1426,
+   "v": -0.11149999999999999,
+   "hint": "G500 MFD soft key 3",
+   "size": [
+    0.0097,
+    0.0068
+   ]
+  },
+  {
+   "id": "MFD_SK4",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "mfd_sk4",
+   "arg": 162,
+   "u": -0.1254,
+   "v": -0.11149999999999999,
+   "hint": "G500 MFD soft key 4",
+   "size": [
+    0.0097,
+    0.0068
+   ]
+  },
+  {
+   "id": "MFD_SK5",
+   "kind": "button",
+   "dev": "G500",
+   "cmd": "mfd_sk5",
+   "arg": 163,
+   "u": -0.10850000000000001,
+   "v": -0.11149999999999999,
+   "hint": "G500 MFD soft key 5",
+   "size": [
+    0.0097,
+    0.0068
+   ]
+  },
+  {
+   "id": "TACH",
+   "kind": "gauge",
+   "face": "tach",
+   "u": -0.115,
+   "v": 0.101,
+   "d": 0.057,
+   "style": "vdo",
+   "needles": [
+    {
+     "arg": 300,
+     "param": "DA20_RPM_IND",
+     "inp": [
+      0,
+      3500
+     ],
+     "out": [
+      0,
+      1
+     ],
+     "span": 270,
+     "start": -135,
+     "length": 0.021
+    }
+   ]
+  },
+  {
+   "id": "STBY_ASI",
+   "kind": "gauge",
+   "face": "stby_asi",
+   "u": -0.033,
+   "v": 0.101,
+   "d": 0.077,
+   "style": "std",
+   "needles": [
+    {
+     "arg": 310,
+     "param": "DA20_STBY_ASI",
+     "inp": [
+      0,
+      40,
+      200
+     ],
+     "out": [
+      0,
+      0.0889,
+      0.9
+     ],
+     "span": 360,
+     "length": 0.03
+    }
+   ]
+  },
+  {
+   "id": "STBY_ALT",
+   "kind": "gauge",
+   "face": "stby_alt",
+   "u": 0.051,
+   "v": 0.101,
+   "d": 0.077,
+   "style": "std",
+   "needles": [
+    {
+     "arg": 311,
+     "param": "DA20_STBY_ALT_100",
+     "inp": [
+      0,
+      1
+     ],
+     "out": [
+      0,
+      1
+     ],
+     "span": 360,
+     "length": 0.029,
+     "cyclic": true
+    },
+    {
+     "arg": 312,
+     "param": "DA20_STBY_ALT_1000",
+     "inp": [
+      0,
+      1
+     ],
+     "out": [
+      0,
+      1
+     ],
+     "span": 360,
+     "length": 0.02,
+     "width": 2.0,
+     "cyclic": true
+    },
+    {
+     "arg": 313,
+     "param": "DA20_STBY_ALT_10000",
+     "inp": [
+      0,
+      1
+     ],
+     "out": [
+      0,
+      1
+     ],
+     "span": 360,
+     "length": 0.012,
+     "width": 1.2,
+     "cyclic": true
+    }
+   ]
+  },
+  {
+   "id": "STBY_BARO",
+   "kind": "knob",
+   "dev": "STBY",
+   "cmd": "stby_baro",
+   "arg": 164,
+   "u": 0.019499999999999997,
+   "v": 0.0685,
+   "w": 0.003,
+   "hint": "Standby Altimeter Baro Set",
+   "radius": 0.005
+  },
+  {
+   "id": "COMPASS",
+   "kind": "compass",
+   "arg": 320,
+   "param": "DA20_COMPASS",
+   "u": 0.131,
+   "v": 0.126
+  },
+  {
+   "id": "GMA340",
+   "kind": "bezel",
+   "face": "gma340",
+   "u": 0.0145,
+   "v": 0.0365,
+   "wh": [
+    0.159,
+    0.033
+   ]
+  },
+  {
+   "id": "GNS430",
+   "kind": "bezel",
+   "face": "gns430",
+   "u": 0.0145,
+   "v": -0.0135,
+   "wh": [
+    0.159,
+    0.067
+   ]
+  },
+  {
+   "id": "SL40",
+   "kind": "bezel",
+   "face": "sl40",
+   "u": 0.0145,
+   "v": -0.0625,
+   "wh": [
+    0.159,
+    0.031
+   ]
+  },
+  {
+   "id": "GTX330",
+   "kind": "bezel",
+   "face": "gtx330",
+   "u": 0.0145,
+   "v": -0.1,
+   "wh": [
+    0.159,
+    0.044
+   ]
+  },
+  {
+   "id": "HOBBS",
+   "kind": "bezel",
+   "face": "hobbs",
+   "u": -0.371,
+   "v": -0.076,
+   "wh": [
+    0.054,
+    0.03
+   ]
+  },
+  {
+   "id": "GMA_MKR",
+   "kind": "button",
+   "dev": "AUDIO_PANEL",
+   "cmd": "gma_mkr",
+   "arg": 192,
+   "u": -0.03458932038834951,
+   "v": 0.04325,
+   "size": [
+    0.0105,
+    0.0072
+   ],
+   "label": "MKR|MUTE",
+   "hint": "Audio panel MKR / MUTE (marker beacon audio)"
+  },
+  {
+   "id": "GMA_COM1",
+   "kind": "button",
+   "dev": "AUDIO_PANEL",
+   "cmd": "gma_com1",
+   "arg": 190,
+   "u": -0.02023300970873787,
+   "v": 0.042499999999999996,
+   "size": [
+    0.0105,
+    0.0072
+   ],
+   "label": "COM1",
+   "hint": "Audio panel COM1 receive"
+  },
+  {
+   "id": "GMA_COM2",
+   "kind": "button",
+   "dev": "AUDIO_PANEL",
+   "cmd": "gma_com2",
+   "arg": 179,
+   "u": -0.007111650485436896,
+   "v": 0.042499999999999996,
+   "size": [
+    0.0105,
+    0.0072
+   ],
+   "label": "COM2",
+   "hint": "Audio panel COM2 receive"
+  },
+  {
+   "id": "GMA_COM3",
+   "kind": "button",
+   "dev": "AUDIO_PANEL",
+   "cmd": "gma_com3",
+   "arg": 180,
+   "u": 0.006009708737864078,
+   "v": 0.042499999999999996,
+   "size": [
+    0.0105,
+    0.0072
+   ],
+   "label": "COM3",
+   "hint": "Audio panel COM3 receive"
+  },
+  {
+   "id": "GMA_NAV1",
+   "kind": "button",
+   "dev": "AUDIO_PANEL",
+   "cmd": "gma_nav1",
+   "arg": 191,
+   "u": 0.024225242718446602,
+   "v": 0.042499999999999996,
+   "size": [
+    0.0105,
+    0.0072
+   ],
+   "label": "NAV1",
+   "hint": "Audio panel NAV1 audio"
+  },
+  {
+   "id": "GMA_NAV2",
+   "kind": "button",
+   "dev": "AUDIO_PANEL",
+   "cmd": "gma_nav2",
+   "arg": 181,
+   "u": 0.03719223300970874,
+   "v": 0.042499999999999996,
+   "size": [
+    0.0105,
+    0.0072
+   ],
+   "label": "NAV2",
+   "hint": "Audio panel NAV2 audio"
+  },
+  {
+   "id": "GMA_DME",
+   "kind": "button",
+   "dev": "AUDIO_PANEL",
+   "cmd": "gma_dme",
+   "arg": 182,
+   "u": 0.05031359223300971,
+   "v": 0.042499999999999996,
+   "size": [
+    0.0105,
+    0.0072
+   ],
+   "label": "DME",
+   "hint": "Audio panel DME audio"
+  },
+  {
+   "id": "GMA_ADF",
+   "kind": "button",
+   "dev": "AUDIO_PANEL",
+   "cmd": "gma_adf",
+   "arg": 183,
+   "u": 0.063126213592233,
+   "v": 0.042499999999999996,
+   "size": [
+    0.0105,
+    0.0072
+   ],
+   "label": "ADF",
+   "hint": "Audio panel ADF audio"
+  },
+  {
+   "id": "GMA_COM1MIC",
+   "kind": "button",
+   "dev": "AUDIO_PANEL",
+   "cmd": "gma_com1mic",
+   "arg": 184,
+   "u": -0.02023300970873787,
+   "v": 0.028549999999999996,
+   "size": [
+    0.0105,
+    0.0072
+   ],
+   "label": "COM1|MIC",
+   "hint": "Audio panel COM1 MIC (transmit on COM1)"
+  },
+  {
+   "id": "GMA_COM2MIC",
+   "kind": "button",
+   "dev": "AUDIO_PANEL",
+   "cmd": "gma_com2mic",
+   "arg": 185,
+   "u": -0.007111650485436896,
+   "v": 0.028549999999999996,
+   "size": [
+    0.0105,
+    0.0072
+   ],
+   "label": "COM2|MIC",
+   "hint": "Audio panel COM2 MIC (transmit on COM2)"
+  },
+  {
+   "id": "GMA_COM3MIC",
+   "kind": "button",
+   "dev": "AUDIO_PANEL",
+   "cmd": "gma_com3mic",
+   "arg": 186,
+   "u": 0.006009708737864078,
+   "v": 0.028549999999999996,
+   "size": [
+    0.0105,
+    0.0072
+   ],
+   "label": "COM3|MIC",
+   "hint": "Audio panel COM3 MIC"
+  },
+  {
+   "id": "GMA_COM12",
+   "kind": "button",
+   "dev": "AUDIO_PANEL",
+   "cmd": "gma_com12",
+   "arg": 187,
+   "u": 0.024533980582524262,
+   "v": 0.029449999999999997,
+   "size": [
+    0.01,
+    0.0095
+   ],
+   "label": "COM|1/2",
+   "hint": "Audio panel COM 1/2 (split: left seat COM1, right seat COM2)"
+  },
+  {
+   "id": "GMA_SPKR",
+   "kind": "button",
+   "dev": "AUDIO_PANEL",
+   "cmd": "gma_spkr",
+   "arg": 193,
+   "u": 0.04074271844660195,
+   "v": 0.035449999999999995,
+   "size": [
+    0.0115,
+    0.0045
+   ],
+   "label": "",
+   "hint": "Audio panel SPKR (cabin speaker)"
+  },
+  {
+   "id": "GMA_PA",
+   "kind": "button",
+   "dev": "AUDIO_PANEL",
+   "cmd": "gma_pa",
+   "arg": 188,
+   "u": 0.04074271844660195,
+   "v": 0.025999999999999995,
+   "size": [
+    0.0115,
+    0.0045
+   ],
+   "label": "",
+   "hint": "Audio panel PA"
+  },
+  {
+   "id": "GMA_PILOT",
+   "kind": "button",
+   "dev": "AUDIO_PANEL",
+   "cmd": "gma_pilot",
+   "arg": 189,
+   "u": 0.056179611650485434,
+   "v": 0.035449999999999995,
+   "size": [
+    0.0115,
+    0.0045
+   ],
+   "label": "",
+   "hint": "Audio panel PILOT (ICS isolation)"
+  },
+  {
+   "id": "GMA_CREW",
+   "kind": "button",
+   "dev": "AUDIO_PANEL",
+   "cmd": "gma_crew",
+   "arg": 194,
+   "u": 0.056179611650485434,
+   "v": 0.025999999999999995,
+   "size": [
+    0.0115,
+    0.0045
+   ],
+   "label": "",
+   "hint": "Audio panel CREW (ICS isolation)"
+  },
+  {
+   "id": "GMA_TEST",
+   "kind": "button",
+   "dev": "AUDIO_PANEL",
+   "cmd": "gma_test",
+   "arg": 208,
+   "u": 0.08242233009708738,
+   "v": 0.0452,
+   "size": [
+    0.0095,
+    0.006
+   ],
+   "label": "TEST",
+   "hint": "Audio panel TEST (annunciator test)"
+  },
+  {
+   "id": "GMA_SENS",
+   "kind": "button",
+   "dev": "AUDIO_PANEL",
+   "cmd": "gma_sens",
+   "arg": 209,
+   "u": -0.03289126213592233,
+   "v": 0.023449999999999995,
+   "size": [
+    0.009,
+    0.005
+   ],
+   "label": "SENS",
+   "hint": "Audio panel SENS (marker sensitivity HI / LO)"
+  },
+  {
+   "id": "GMA_VOL",
+   "kind": "knob",
+   "dev": "AUDIO_PANEL",
+   "cmd": "gma_vol",
+   "arg": 266,
+   "u": -0.05234174757281554,
+   "v": 0.029449999999999997,
+   "radius": 0.0055,
+   "hint": "Audio panel OFF (fully left) / ON, intercom volume",
+   "absolute": true
+  },
+  {
+   "id": "GMA_COPILOT",
+   "kind": "knob_static",
+   "dev": "AUDIO_PANEL",
+   "u": 0.08628155339805826,
+   "v": 0.033499999999999995,
+   "radius": 0.0055
+  },
+  {
+   "id": "LED_COM1",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": -0.02023300970873787,
+   "v": 0.04535,
+   "size": [
+    0.0045,
+    0.001
+   ],
+   "arg": 210,
+   "param": "DA20_LED_COM1",
+   "color": "green",
+   "on_key": true
+  },
+  {
+   "id": "LED_COM2",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": -0.007111650485436896,
+   "v": 0.04535,
+   "size": [
+    0.0045,
+    0.001
+   ],
+   "arg": 211,
+   "param": "DA20_LED_COM2",
+   "color": "green",
+   "on_key": true
+  },
+  {
+   "id": "LED_COM3",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": 0.006009708737864078,
+   "v": 0.04535,
+   "size": [
+    0.0045,
+    0.001
+   ],
+   "arg": 212,
+   "param": "DA20_LED_COM3",
+   "color": "green",
+   "on_key": true
+  },
+  {
+   "id": "LED_NAV1",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": 0.024225242718446602,
+   "v": 0.04535,
+   "size": [
+    0.0045,
+    0.001
+   ],
+   "arg": 213,
+   "param": "DA20_LED_NAV1",
+   "color": "green",
+   "on_key": true
+  },
+  {
+   "id": "LED_NAV2",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": 0.03719223300970874,
+   "v": 0.04535,
+   "size": [
+    0.0045,
+    0.001
+   ],
+   "arg": 214,
+   "param": "DA20_LED_NAV2",
+   "color": "green",
+   "on_key": true
+  },
+  {
+   "id": "LED_DME",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": 0.05031359223300971,
+   "v": 0.04535,
+   "size": [
+    0.0045,
+    0.001
+   ],
+   "arg": 215,
+   "param": "DA20_LED_DME",
+   "color": "green",
+   "on_key": true
+  },
+  {
+   "id": "LED_ADF",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": 0.063126213592233,
+   "v": 0.04535,
+   "size": [
+    0.0045,
+    0.001
+   ],
+   "arg": 216,
+   "param": "DA20_LED_ADF",
+   "color": "green",
+   "on_key": true
+  },
+  {
+   "id": "LED_COM1MIC",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": -0.02023300970873787,
+   "v": 0.03125,
+   "size": [
+    0.0045,
+    0.001
+   ],
+   "arg": 217,
+   "param": "DA20_LED_COM1MIC",
+   "color": "green",
+   "on_key": true
+  },
+  {
+   "id": "LED_COM2MIC",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": -0.007111650485436896,
+   "v": 0.03125,
+   "size": [
+    0.0045,
+    0.001
+   ],
+   "arg": 218,
+   "param": "DA20_LED_COM2MIC",
+   "color": "green",
+   "on_key": true
+  },
+  {
+   "id": "LED_COM3MIC",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": 0.006009708737864078,
+   "v": 0.03125,
+   "size": [
+    0.0045,
+    0.001
+   ],
+   "arg": 219,
+   "param": "DA20_LED_COM3MIC",
+   "color": "green",
+   "on_key": true
+  },
+  {
+   "id": "LED_COM12",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": 0.024225242718446602,
+   "v": 0.03185,
+   "size": [
+    0.0045,
+    0.001
+   ],
+   "arg": 263,
+   "param": "DA20_LED_COM12",
+   "color": "green",
+   "on_key": true
+  },
+  {
+   "id": "LED_SPKR",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": 0.03580291262135922,
+   "v": 0.035449999999999995,
+   "size": [
+    0.004,
+    0.0011
+   ],
+   "arg": 220,
+   "param": "DA20_LED_SPKR",
+   "color": "green",
+   "on_key": true
+  },
+  {
+   "id": "LED_PA",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": 0.03580291262135922,
+   "v": 0.025999999999999995,
+   "size": [
+    0.004,
+    0.0011
+   ],
+   "arg": 221,
+   "param": "DA20_LED_PA",
+   "color": "green",
+   "on_key": true
+  },
+  {
+   "id": "LED_PILOT",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": 0.05123980582524272,
+   "v": 0.035449999999999995,
+   "size": [
+    0.004,
+    0.0011
+   ],
+   "arg": 222,
+   "param": "DA20_LED_PILOT",
+   "color": "green",
+   "on_key": true
+  },
+  {
+   "id": "LED_CREW",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": 0.05123980582524272,
+   "v": 0.025999999999999995,
+   "size": [
+    0.004,
+    0.0011
+   ],
+   "arg": 223,
+   "param": "DA20_LED_CREW",
+   "color": "green",
+   "on_key": true
+  },
+  {
+   "id": "LED_MKR",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": -0.03458932038834951,
+   "v": 0.0461,
+   "size": [
+    0.0045,
+    0.001
+   ],
+   "arg": 262,
+   "param": "DA20_LED_MKR",
+   "color": "green",
+   "on_key": true
+  },
+  {
+   "id": "LED_HI",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": -0.037831067961165046,
+   "v": 0.033049999999999996,
+   "size": [
+    0.003,
+    0.0013
+   ],
+   "arg": 224,
+   "param": "DA20_LED_HI",
+   "color": "green",
+   "on_key": false
+  },
+  {
+   "id": "LED_LO",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": -0.037831067961165046,
+   "v": 0.028849999999999997,
+   "size": [
+    0.003,
+    0.0013
+   ],
+   "arg": 225,
+   "param": "DA20_LED_LO",
+   "color": "green",
+   "on_key": false
+  },
+  {
+   "id": "LED_MKR_A",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": -0.05959708737864078,
+   "v": 0.039799999999999995,
+   "size": [
+    0.004,
+    0.005
+   ],
+   "arg": 226,
+   "param": "DA20_LED_MKR_A",
+   "color": "white",
+   "on_key": false
+  },
+  {
+   "id": "LED_MKR_O",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": -0.05187864077669903,
+   "v": 0.039799999999999995,
+   "size": [
+    0.004,
+    0.005
+   ],
+   "arg": 227,
+   "param": "DA20_LED_MKR_O",
+   "color": "blue",
+   "on_key": false
+  },
+  {
+   "id": "LED_MKR_M",
+   "kind": "led",
+   "dev": "AUDIO_PANEL",
+   "u": -0.04493203883495146,
+   "v": 0.039799999999999995,
+   "size": [
+    0.004,
+    0.005
+   ],
+   "arg": 228,
+   "param": "DA20_LED_MKR_M",
+   "color": "amber",
+   "on_key": false
+  },
+  {
+   "id": "GNS_COMPWR",
+   "kind": "knob",
+   "dev": "GNS430",
+   "cmd": "gns_compwr",
+   "arg": 170,
+   "u": -0.04724757281553398,
+   "v": 0.003639534883720933,
+   "radius": 0.0036,
+   "hint": "GNS 430W COM power / volume (push: squelch)",
+   "absolute": true
+  },
+  {
+   "id": "GNS_VLOCVOL",
+   "kind": "knob",
+   "dev": "GNS430",
+   "cmd": "gns_vlocvol",
+   "arg": 246,
+   "u": -0.04724757281553398,
+   "v": -0.012720930232558138,
+   "radius": 0.0036,
+   "hint": "GNS 430W VLOC volume (push: ident)",
+   "absolute": true
+  },
+  {
+   "id": "GNS_COMFLIP",
+   "kind": "button",
+   "dev": "GNS430",
+   "cmd": "gns_comflip",
+   "arg": 172,
+   "u": -0.03103883495145631,
+   "v": -0.0015023255813953439,
+   "size": [
+    0.0055,
+    0.0125
+   ],
+   "label": "C",
+   "hint": "GNS 430W COM flip-flop (hold: 121.5)"
+  },
+  {
+   "id": "GNS_NAVFLIP",
+   "kind": "button",
+   "dev": "GNS430",
+   "cmd": "gns_navflip",
+   "arg": 173,
+   "u": -0.03103883495145631,
+   "v": -0.01817441860465116,
+   "size": [
+    0.0055,
+    0.0125
+   ],
+   "label": "V",
+   "hint": "GNS 430W VLOC flip-flop"
+  },
+  {
+   "id": "GNS_KNOB_OUT",
+   "kind": "knob",
+   "dev": "GNS430",
+   "cmd": "gns_knob_out",
+   "arg": 174,
+   "u": -0.04493203883495146,
+   "v": -0.03765116279069767,
+   "radius": 0.0085,
+   "hint": "GNS 430W large knob (MHz)"
+  },
+  {
+   "id": "GNS_KNOB_IN",
+   "kind": "knob",
+   "dev": "GNS430",
+   "cmd": "gns_knob_in",
+   "arg": 175,
+   "u": -0.04493203883495146,
+   "v": -0.03765116279069767,
+   "radius": 0.005,
+   "hint": "GNS 430W small knob (turn: kHz, click: COM / VLOC, hold: COM presets)",
+   "w": 0.01
+  },
+  {
+   "id": "GNS_KNOB_PUSH",
+   "kind": "button",
+   "dev": "GNS430",
+   "cmd": "gns_knob_push",
+   "arg": 176,
+   "u": -0.04493203883495146,
+   "v": -0.03765116279069767,
+   "w": 0.018,
+   "hint": "GNS 430W small knob push (COM/VLOC tune)",
+   "size": [
+    0.004,
+    0.004
+   ],
+   "cap": true
+  },
+  {
+   "id": "GNS_CDI",
+   "kind": "button",
+   "dev": "GNS430",
+   "cmd": "gns_cdi",
+   "arg": 177,
+   "u": -0.014058252427184462,
+   "v": -0.04310465116279069,
+   "size": [
+    0.013,
+    0.0055
+   ],
+   "label": "CDI",
+   "hint": "GNS 430W CDI (GPS/VLOC)"
+  },
+  {
+   "id": "GNS_OBS",
+   "kind": "button",
+   "dev": "GNS430",
+   "cmd": "gns_obs",
+   "arg": 247,
+   "u": 0.0032310679611650545,
+   "v": -0.04310465116279069,
+   "size": [
+    0.013,
+    0.0055
+   ],
+   "label": "OBS",
+   "hint": "GNS 430W OBS"
+  },
+  {
+   "id": "GNS_MSG",
+   "kind": "button",
+   "dev": "GNS430",
+   "cmd": "gns_msg",
+   "arg": 248,
+   "u": 0.020674757281553394,
+   "v": -0.04310465116279069,
+   "size": [
+    0.013,
+    0.0055
+   ],
+   "label": "MSG",
+   "hint": "GNS 430W MSG"
+  },
+  {
+   "id": "GNS_FPL",
+   "kind": "button",
+   "dev": "GNS430",
+   "cmd": "gns_fpl",
+   "arg": 249,
+   "u": 0.03811844660194175,
+   "v": -0.04310465116279069,
+   "size": [
+    0.013,
+    0.0055
+   ],
+   "label": "FPL",
+   "hint": "GNS 430W FPL"
+  },
+  {
+   "id": "GNS_PROC",
+   "kind": "button",
+   "dev": "GNS430",
+   "cmd": "gns_proc",
+   "arg": 250,
+   "u": 0.05540776699029126,
+   "v": -0.04310465116279069,
+   "size": [
+    0.013,
+    0.0055
+   ],
+   "label": "PROC",
+   "hint": "GNS 430W PROC"
+  },
+  {
+   "id": "GNS_DIRECT",
+   "kind": "button",
+   "dev": "GNS430",
+   "cmd": "gns_direct",
+   "arg": 178,
+   "u": 0.07161650485436893,
+   "v": 0.00099069767441861,
+   "size": [
+    0.0105,
+    0.0065
+   ],
+   "label": "D->",
+   "hint": "GNS 430W Direct-To"
+  },
+  {
+   "id": "GNS_RNG_OUT",
+   "kind": "button",
+   "dev": "GNS430",
+   "cmd": "gns_rng_out",
+   "arg": 251,
+   "u": 0.07130776699029126,
+   "v": 0.010651162790697678,
+   "size": [
+    0.0105,
+    0.0065
+   ],
+   "label": "RNG-",
+   "hint": "GNS 430W RNG (zoom out)"
+  },
+  {
+   "id": "GNS_RNG_IN",
+   "kind": "button",
+   "dev": "GNS430",
+   "cmd": "gns_rng_in",
+   "arg": 252,
+   "u": 0.0842747572815534,
+   "v": 0.010651162790697678,
+   "size": [
+    0.0105,
+    0.0065
+   ],
+   "label": "RNG+",
+   "hint": "GNS 430W RNG (zoom in)"
+  },
+  {
+   "id": "GNS_MENU",
+   "kind": "button",
+   "dev": "GNS430",
+   "cmd": "gns_menu",
+   "arg": 253,
+   "u": 0.0847378640776699,
+   "v": 0.001302325581395352,
+   "size": [
+    0.0105,
+    0.0065
+   ],
+   "label": "MENU",
+   "hint": "GNS 430W MENU"
+  },
+  {
+   "id": "GNS_CLR",
+   "kind": "button",
+   "dev": "GNS430",
+   "cmd": "gns_clr",
+   "arg": 254,
+   "u": 0.07161650485436893,
+   "v": -0.008825581395348833,
+   "size": [
+    0.0105,
+    0.0065
+   ],
+   "label": "CLR",
+   "hint": "GNS 430W CLR (hold: Default NAV page)"
+  },
+  {
+   "id": "GNS_ENT",
+   "kind": "button",
+   "dev": "GNS430",
+   "cmd": "gns_ent",
+   "arg": 255,
+   "u": 0.0847378640776699,
+   "v": -0.008825581395348833,
+   "size": [
+    0.0105,
+    0.0065
+   ],
+   "label": "ENT",
+   "hint": "GNS 430W ENT"
+  },
+  {
+   "id": "GNS_GPS_OUT",
+   "kind": "knob",
+   "dev": "GNS430",
+   "cmd": "gns_gps_out",
+   "arg": 256,
+   "u": 0.08550970873786409,
+   "v": -0.03219767441860465,
+   "radius": 0.0085,
+   "hint": "GNS 430W GPS large knob (page group / cursor)"
+  },
+  {
+   "id": "GNS_GPS_IN",
+   "kind": "knob",
+   "dev": "GNS430",
+   "cmd": "gns_gps_in",
+   "arg": 257,
+   "u": 0.08550970873786409,
+   "v": -0.03219767441860465,
+   "radius": 0.005,
+   "hint": "GNS 430W GPS small knob (turn: page / data, click: CRSR)",
+   "w": 0.01
+  },
+  {
+   "id": "GNS_GPS_PUSH",
+   "kind": "button",
+   "dev": "GNS430",
+   "cmd": "gns_crsr",
+   "arg": 258,
+   "u": 0.08550970873786409,
+   "v": -0.03219767441860465,
+   "w": 0.018,
+   "hint": "GNS 430W GPS small knob push (CRSR)",
+   "size": [
+    0.004,
+    0.004
+   ],
+   "cap": true
+  },
+  {
+   "id": "SL40_VOL",
+   "kind": "knob",
+   "dev": "SL40",
+   "cmd": "sl40_vol",
+   "arg": 229,
+   "u": -0.05114653465346535,
+   "v": -0.0720952380952381,
+   "radius": 0.005,
+   "hint": "SL40 power / volume (click: pull for squelch off)",
+   "absolute": true
+  },
+  {
+   "id": "SL40_FLIP",
+   "kind": "button",
+   "dev": "SL40",
+   "cmd": "sl40_flip",
+   "arg": 230,
+   "u": -0.029579207920792078,
+   "v": -0.07386666666666666,
+   "size": [
+    0.016,
+    0.0065
+   ],
+   "label": "<->",
+   "hint": "SL40 flip-flop (active / standby)"
+  },
+  {
+   "id": "SL40_EC",
+   "kind": "button",
+   "dev": "SL40",
+   "cmd": "sl40_ec",
+   "arg": 231,
+   "u": -0.013521782178217819,
+   "v": -0.07283333333333333,
+   "size": [
+    0.009,
+    0.0075
+   ],
+   "label": "EC",
+   "hint": "SL40 EC (121.50 to standby, monitor on)"
+  },
+  {
+   "id": "SL40_MON",
+   "kind": "button",
+   "dev": "SL40",
+   "cmd": "sl40_mon",
+   "arg": 232,
+   "u": -0.0028168316831683124,
+   "v": -0.07283333333333333,
+   "size": [
+    0.009,
+    0.0075
+   ],
+   "label": "MON",
+   "hint": "SL40 MON (listen to standby; hold 3 s: system functions)"
+  },
+  {
+   "id": "SL40_RCL",
+   "kind": "button",
+   "dev": "SL40",
+   "cmd": "sl40_rcl",
+   "arg": 233,
+   "u": 0.007730693069306932,
+   "v": -0.07283333333333333,
+   "size": [
+    0.009,
+    0.0075
+   ],
+   "label": "RCL",
+   "hint": "SL40 RCL (recall: last used, memory, weather)"
+  },
+  {
+   "id": "SL40_MEM",
+   "kind": "button",
+   "dev": "SL40",
+   "cmd": "sl40_mem",
+   "arg": 234,
+   "u": 0.018435643564356438,
+   "v": -0.07283333333333333,
+   "size": [
+    0.009,
+    0.0075
+   ],
+   "label": "MEM",
+   "hint": "SL40 MEM (store standby; in the MEM list: edit, hold 2 s: name)"
+  },
+  {
+   "id": "LED_SL40_MON",
+   "kind": "led",
+   "dev": "SL40",
+   "u": -0.0028168316831683124,
+   "v": -0.06855238095238095,
+   "size": [
+    0.0024,
+    0.0012
+   ],
+   "arg": 237,
+   "param": "DA20_LED_SL40_MON",
+   "color": "orange",
+   "on_key": false
+  },
+  {
+   "id": "LED_SL40_RCL",
+   "kind": "led",
+   "dev": "SL40",
+   "u": 0.007730693069306932,
+   "v": -0.06855238095238095,
+   "size": [
+    0.0024,
+    0.0012
+   ],
+   "arg": 238,
+   "param": "DA20_LED_SL40_RCL",
+   "color": "orange",
+   "on_key": false
+  },
+  {
+   "id": "LED_SL40_TX",
+   "kind": "led",
+   "dev": "SL40",
+   "u": -0.017772277227722774,
+   "v": -0.06471428571428571,
+   "size": [
+    0.0024,
+    0.0012
+   ],
+   "arg": 264,
+   "param": "DA20_LED_SL40_TX",
+   "color": "orange",
+   "on_key": false
+  },
+  {
+   "id": "SL40_KEY_161",
+   "kind": "button_dummy",
+   "dev": "SL40",
+   "u": 0.03732673267326733,
+   "v": -0.06884761904761905,
+   "size": [
+    0.009,
+    0.0072
+   ],
+   "label": ""
+  },
+  {
+   "id": "SL40_KEY_162",
+   "kind": "button_dummy",
+   "dev": "SL40",
+   "u": 0.047559405940594046,
+   "v": -0.06884761904761905,
+   "size": [
+    0.009,
+    0.0072
+   ],
+   "label": ""
+  },
+  {
+   "id": "SL40_KEY_163",
+   "kind": "button_dummy",
+   "dev": "SL40",
+   "u": 0.0577920792079208,
+   "v": -0.06884761904761905,
+   "size": [
+    0.009,
+    0.0072
+   ],
+   "label": ""
+  },
+  {
+   "id": "SL40_KEY_164",
+   "kind": "button_dummy",
+   "dev": "SL40",
+   "u": 0.06802475247524753,
+   "v": -0.06884761904761905,
+   "size": [
+    0.009,
+    0.0072
+   ],
+   "label": ""
+  },
+  {
+   "id": "SL40_FREQ_OUT",
+   "kind": "knob",
+   "dev": "SL40",
+   "cmd": "sl40_knob_out",
+   "arg": 235,
+   "u": 0.08486930693069306,
+   "v": -0.06648571428571429,
+   "radius": 0.0075,
+   "hint": "SL40 large knob (MHz / list)"
+  },
+  {
+   "id": "SL40_FREQ_IN",
+   "kind": "knob",
+   "dev": "SL40",
+   "cmd": "sl40_knob_in",
+   "arg": 236,
+   "u": 0.08486930693069306,
+   "v": -0.06648571428571429,
+   "radius": 0.0045,
+   "hint": "SL40 small knob (kHz / entry)",
+   "w": 0.01
+  },
+  {
+   "id": "XPDR_0",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_0",
+   "arg": 195,
+   "u": -0.0525356783919598,
+   "v": -0.11424406779661017,
+   "size": [
+    0.0105,
+    0.0065
+   ],
+   "label": "0",
+   "hint": "Transponder 0"
+  },
+  {
+   "id": "XPDR_1",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_1",
+   "arg": 196,
+   "u": -0.03815376884422111,
+   "v": -0.11424406779661017,
+   "size": [
+    0.0105,
+    0.0065
+   ],
+   "label": "1",
+   "hint": "Transponder 1"
+  },
+  {
+   "id": "XPDR_2",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_2",
+   "arg": 197,
+   "u": -0.023771859296482407,
+   "v": -0.11424406779661017,
+   "size": [
+    0.0105,
+    0.0065
+   ],
+   "label": "2",
+   "hint": "Transponder 2"
+  },
+  {
+   "id": "XPDR_3",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_3",
+   "arg": 198,
+   "u": -0.009389949748743714,
+   "v": -0.11424406779661017,
+   "size": [
+    0.0105,
+    0.0065
+   ],
+   "label": "3",
+   "hint": "Transponder 3"
+  },
+  {
+   "id": "XPDR_4",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_4",
+   "arg": 199,
+   "u": 0.0048321608040201025,
+   "v": -0.11424406779661017,
+   "size": [
+    0.0105,
+    0.0065
+   ],
+   "label": "4",
+   "hint": "Transponder 4"
+  },
+  {
+   "id": "XPDR_5",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_5",
+   "arg": 200,
+   "u": 0.021770854271356777,
+   "v": -0.11424406779661017,
+   "size": [
+    0.0105,
+    0.0065
+   ],
+   "label": "5",
+   "hint": "Transponder 5"
+  },
+  {
+   "id": "XPDR_6",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_6",
+   "arg": 201,
+   "u": 0.03567336683417084,
+   "v": -0.11424406779661017,
+   "size": [
+    0.0105,
+    0.0065
+   ],
+   "label": "6",
+   "hint": "Transponder 6"
+  },
+  {
+   "id": "XPDR_7",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_7",
+   "arg": 202,
+   "u": 0.04973567839195979,
+   "v": -0.11424406779661017,
+   "size": [
+    0.0105,
+    0.0065
+   ],
+   "label": "7",
+   "hint": "Transponder 7"
+  },
+  {
+   "id": "XPDR_8",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_8",
+   "arg": 244,
+   "u": 0.07370552763819094,
+   "v": -0.1093220338983051,
+   "size": [
+    0.0105,
+    0.0065
+   ],
+   "label": "8",
+   "hint": "Transponder 8"
+  },
+  {
+   "id": "XPDR_9",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_9",
+   "arg": 245,
+   "u": 0.08680904522613067,
+   "v": -0.1093220338983051,
+   "size": [
+    0.0105,
+    0.0065
+   ],
+   "label": "9",
+   "hint": "Transponder 9"
+  },
+  {
+   "id": "XPDR_IDENT",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_ident",
+   "arg": 203,
+   "u": -0.05349447236180905,
+   "v": -0.09440677966101696,
+   "size": [
+    0.0105,
+    0.006
+   ],
+   "label": "IDENT",
+   "hint": "Transponder IDENT"
+  },
+  {
+   "id": "XPDR_OFF",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_off",
+   "arg": 204,
+   "u": -0.027766834170854272,
+   "v": -0.10186440677966102,
+   "size": [
+    0.0085,
+    0.006
+   ],
+   "label": "OFF",
+   "hint": "Transponder OFF"
+  },
+  {
+   "id": "XPDR_STBY",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_stby",
+   "arg": 205,
+   "u": -0.042628140703517586,
+   "v": -0.10186440677966102,
+   "size": [
+    0.0085,
+    0.006
+   ],
+   "label": "STBY",
+   "hint": "Transponder STBY"
+  },
+  {
+   "id": "XPDR_ON",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_on",
+   "arg": 206,
+   "u": -0.035756783919597995,
+   "v": -0.09023050847457628,
+   "size": [
+    0.0085,
+    0.006
+   ],
+   "label": "ON",
+   "hint": "Transponder ON"
+  },
+  {
+   "id": "XPDR_ALT",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_alt",
+   "arg": 207,
+   "u": -0.03511758793969849,
+   "v": -0.09813559322033899,
+   "size": [
+    0.0085,
+    0.006
+   ],
+   "label": "ALT",
+   "hint": "Transponder ALT"
+  },
+  {
+   "id": "XPDR_VFR",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_vfr",
+   "arg": 239,
+   "u": -0.05301507537688442,
+   "v": -0.1044,
+   "size": [
+    0.0105,
+    0.007
+   ],
+   "label": "VFR",
+   "hint": "Transponder VFR"
+  },
+  {
+   "id": "XPDR_FUNC",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_func",
+   "arg": 240,
+   "u": 0.07322613065326633,
+   "v": -0.0869491525423729,
+   "size": [
+    0.0105,
+    0.007
+   ],
+   "label": "FUNC",
+   "hint": "Transponder FUNC"
+  },
+  {
+   "id": "XPDR_CRSR",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_crsr",
+   "arg": 241,
+   "u": 0.08601005025125627,
+   "v": -0.08620338983050849,
+   "size": [
+    0.0105,
+    0.007
+   ],
+   "label": "CRSR",
+   "hint": "Transponder CRSR"
+  },
+  {
+   "id": "XPDR_STARTSTOP",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_startstop",
+   "arg": 242,
+   "u": 0.07322613065326633,
+   "v": -0.09664406779661018,
+   "size": [
+    0.0105,
+    0.007
+   ],
+   "label": "START|STOP",
+   "hint": "Transponder START/STOP"
+  },
+  {
+   "id": "XPDR_CLR",
+   "kind": "button",
+   "dev": "XPDR",
+   "cmd": "xpdr_clr",
+   "arg": 243,
+   "u": 0.08601005025125627,
+   "v": -0.09589830508474578,
+   "size": [
+    0.0105,
+    0.007
+   ],
+   "label": "CLR",
+   "hint": "Transponder CLR"
+  },
+  {
+   "id": "EGT",
+   "kind": "gauge",
+   "face": "egt",
+   "u": 0.131,
+   "v": 0.027,
+   "d": 0.05,
+   "style": "vdo",
+   "pivot_frac": 0.0,
+   "needles": [
+    {
+     "arg": 304,
+     "param": "DA20_EGT_F",
+     "inp": [
+      500,
+      700,
+      1700
+     ],
+     "out": [
+      0,
+      0.09241,
+      0.9835
+     ],
+     "span": 266,
+     "start": -133,
+     "length": 0.019,
+     "pivot": [
+      0.0,
+      -0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CHT",
+   "kind": "gauge",
+   "face": "cht",
+   "u": 0.187,
+   "v": 0.027,
+   "d": 0.05,
+   "style": "vdo",
+   "pivot_frac": 0.0,
+   "needles": [
+    {
+     "arg": 303,
+     "param": "DA20_CHT_F",
+     "inp": [
+      60,
+      100,
+      600
+     ],
+     "out": [
+      0,
+      0.09241,
+      0.9835
+     ],
+     "span": 124,
+     "start": -62,
+     "length": 0.019,
+     "pivot": [
+      0.0,
+      -0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FUELP",
+   "kind": "gauge",
+   "face": "fuelp",
+   "u": 0.131,
+   "v": -0.0315,
+   "d": 0.05,
+   "style": "vdo",
+   "pivot_frac": 0.52,
+   "needles": [
+    {
+     "arg": 306,
+     "param": "DA20_FUEL_P_PSI",
+     "inp": [
+      -1.5,
+      0,
+      20
+     ],
+     "out": [
+      0,
+      0.09241,
+      0.9835
+     ],
+     "span": 84,
+     "start": -38,
+     "length": 0.03200000000000001,
+     "pivot": [
+      0.0,
+      -0.013000000000000001
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FUELQTY",
+   "kind": "gauge",
+   "face": "fuelqty",
+   "u": 0.187,
+   "v": -0.0315,
+   "d": 0.05,
+   "style": "vdo",
+   "pivot_frac": 0.52,
+   "needles": [
+    {
+     "arg": 305,
+     "param": "DA20_FUEL_QTY_GAL",
+     "inp": [
+      -2,
+      0,
+      24
+     ],
+     "out": [
+      0,
+      0.09241,
+      0.9835
+     ],
+     "span": 70,
+     "start": -35,
+     "length": 0.03200000000000001,
+     "pivot": [
+      0.0,
+      -0.013000000000000001
+     ]
+    }
+   ]
+  },
+  {
+   "id": "OILT",
+   "kind": "gauge",
+   "face": "oilt",
+   "u": 0.131,
+   "v": -0.09000000000000001,
+   "d": 0.05,
+   "style": "vdo",
+   "pivot_frac": 0.52,
+   "needles": [
+    {
+     "arg": 301,
+     "param": "DA20_OIL_T_F",
+     "inp": [
+      20,
+      40,
+      100,
+      140,
+      180,
+      220,
+      260,
+      300
+     ],
+     "out": [
+      0,
+      0.09241,
+      0.21452,
+      0.33993,
+      0.53795,
+      0.72607,
+      0.86799,
+      0.9835
+     ],
+     "span": 78,
+     "start": -40,
+     "length": 0.03200000000000001,
+     "pivot": [
+      0.0,
+      -0.013000000000000001
+     ]
+    }
+   ]
+  },
+  {
+   "id": "OILP",
+   "kind": "gauge",
+   "face": "oilp",
+   "u": 0.187,
+   "v": -0.09000000000000001,
+   "d": 0.05,
+   "style": "vdo",
+   "pivot_frac": 0.52,
+   "needles": [
+    {
+     "arg": 302,
+     "param": "DA20_OIL_P_PSI",
+     "inp": [
+      -8,
+      0,
+      100
+     ],
+     "out": [
+      0,
+      0.13201,
+      0.94389
+     ],
+     "span": 74,
+     "start": -34,
+     "length": 0.03200000000000001,
+     "pivot": [
+      0.0,
+      -0.013000000000000001
+     ]
+    }
+   ]
+  },
+  {
+   "id": "VOLTS",
+   "kind": "gauge",
+   "face": "volts",
+   "u": 0.131,
+   "v": -0.14850000000000002,
+   "d": 0.05,
+   "style": "vdo",
+   "pivot_frac": 0.52,
+   "needles": [
+    {
+     "arg": 307,
+     "param": "DA20_BUS_V",
+     "inp": [
+      7.5,
+      9,
+      17
+     ],
+     "out": [
+      0,
+      0.11551,
+      0.9604
+     ],
+     "span": 66,
+     "start": -33,
+     "length": 0.03200000000000001,
+     "pivot": [
+      0.0,
+      -0.013000000000000001
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AMPS",
+   "kind": "gauge",
+   "face": "amps",
+   "u": 0.187,
+   "v": -0.14850000000000002,
+   "d": 0.05,
+   "style": "vdo",
+   "pivot_frac": 0.52,
+   "needles": [
+    {
+     "arg": 308,
+     "param": "DA20_AMPS",
+     "inp": [
+      -75,
+      -60,
+      60
+     ],
+     "out": [
+      0,
+      0.09241,
+      0.9835
+     ],
+     "span": 66,
+     "start": -33,
+     "length": 0.03200000000000001,
+     "pivot": [
+      0.0,
+      -0.013000000000000001
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MUTE",
+   "kind": "mute",
+   "u": -0.361,
+   "v": 0.0365
+  },
+  {
+   "id": "SOCKET",
+   "kind": "socket",
+   "u": -0.375,
+   "v": -0.1155,
+   "d": 0.02
+  },
+  {
+   "id": "CABIN_HEAT",
+   "kind": "slider",
+   "dev": "FLIGHT_CTRL",
+   "cmd": "cabin_heat",
+   "arg": 116,
+   "pos": [
+    0.691,
+    0.045,
+    -0.03
+   ],
+   "travel": 0.06,
+   "hint": "Cabin Heat (OFF / ON)",
+   "knob": "chrome",
+   "noparam": true,
+   "clickable": "lever"
+  },
+  {
+   "id": "DEFROST",
+   "kind": "slider",
+   "dev": "FLIGHT_CTRL",
+   "cmd": "defrost",
+   "arg": 117,
+   "pos": [
+    0.691,
+    0.045,
+    0.0
+   ],
+   "travel": 0.06,
+   "hint": "Air Distribution (DEFROST / FLOOR)",
+   "knob": "chrome",
+   "noparam": true,
+   "clickable": "lever"
+  },
+  {
+   "id": "PARK_BRAKE",
+   "kind": "slider",
+   "dev": "FLIGHT_CTRL",
+   "cmd": "park_brake",
+   "arg": 113,
+   "pos": [
+    0.691,
+    0.045,
+    0.031
+   ],
+   "travel": 0.06,
+   "hint": "Parking Brake (pull = set)",
+   "knob": "brake",
+   "clickable": "toggle"
+  },
+  {
+   "id": "ALT_AIR",
+   "kind": "lever",
+   "dev": "ENGINE_CTRL",
+   "cmd": "alt_air",
+   "arg": 115,
+   "param": "DA20_ALT_AIR",
+   "pos": [
+    0.4656,
+    -0.04436,
+    -0.04
+   ],
+   "hint": "Alternate Air (OFF / ON)",
+   "knob": "altair",
+   "swing": [
+    18,
+    -18
+   ],
+   "clickable": "toggle",
+   "noparam": true,
+   "speed": 4
+  },
+  {
+   "id": "THROTTLE",
+   "kind": "lever",
+   "dev": "ENGINE_CTRL",
+   "cmd": "throttle_click",
+   "arg": 345,
+   "param": "DA20_THROTTLE_POS",
+   "pos": [
+    0.4656,
+    -0.04436,
+    -0.01
+   ],
+   "hint": "Throttle",
+   "knob": "power",
+   "swing": [
+    -27,
+    27
+   ],
+   "click_arg": 347
+  },
+  {
+   "id": "MIXTURE",
+   "kind": "lever",
+   "dev": "ENGINE_CTRL",
+   "cmd": "mixture_click",
+   "arg": 346,
+   "param": "DA20_MIXTURE",
+   "pos": [
+    0.4656,
+    -0.04436,
+    0.03
+   ],
+   "hint": "Mixture (full forward = full rich, aft = idle cut-off)",
+   "knob": "red",
+   "swing": [
+    -27,
+    27
+   ],
+   "noparam": true
+  },
+  {
+   "id": "FUEL_VALVE",
+   "kind": "lever2",
+   "dev": "ENGINE_CTRL",
+   "cmd": "fuel_valve",
+   "arg": 114,
+   "pos": [
+    0.68,
+    0.01,
+    0.07
+   ],
+   "hint": "Fuel Shutoff Valve (pull = OFF)",
+   "motion": "pull_side",
+   "side": 1
+  },
+  {
+   "id": "TRIM_SW",
+   "kind": "rocker_mom",
+   "dev": "FLIGHT_CTRL",
+   "cmd": "trim",
+   "arg": 112,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "on_stick": -1,
+   "hint": "Electric Pitch Trim (fwd = nose down)"
+  },
+  {
+   "id": "CANOPY_HANDLE",
+   "kind": "lever2",
+   "dev": "FLIGHT_CTRL",
+   "cmd": "canopy",
+   "arg": 118,
+   "pos": [
+    0.12,
+    0.13,
+    -0.53
+   ],
+   "hint": "Canopy: unlock & open / close & lock",
+   "motion": "rotate"
+  },
+  {
+   "id": "ELT_SWITCH",
+   "kind": "elt_switch",
+   "dev": "ELT",
+   "cmd": "elt_switch",
+   "arg": 260,
+   "u": 0.0,
+   "v": 0.0,
+   "hint": "ELT: ARM / OFF / ON"
+  },
+  {
+   "id": "STBY_CAGE",
+   "kind": "button_n227",
+   "dev": "STBY",
+   "cmd": "stby_cage",
+   "arg": 318,
+   "u": 0.0,
+   "v": 0.0,
+   "hint": "Standby horizon: PULL TO CAGE (hold)"
+  },
+  {
+   "id": "STBY_SYMBOL",
+   "kind": "knob_n227",
+   "dev": "STBY",
+   "cmd": "stby_symbol",
+   "arg": 267,
+   "u": 0.0,
+   "v": 0.0,
+   "hint": "Standby horizon: aircraft symbol up / down (mouse wheel)"
+  },
+  {
+   "id": "ANN_L",
+   "kind": "button_n227",
+   "dev": "ELEC",
+   "cmd": "ann_test_l",
+   "arg": 319,
+   "u": 0.0,
+   "v": 0.0,
+   "hint": "Warning lights GEN / CANOPY (press to test)"
+  },
+  {
+   "id": "ANN_R",
+   "kind": "button_n227",
+   "dev": "ELEC",
+   "cmd": "ann_test_r",
+   "arg": 321,
+   "u": 0.0,
+   "v": 0.0,
+   "hint": "Warning lights START / EPU (press to test)"
+  },
+  {
+   "id": "LED_ELT",
+   "kind": "led_elt",
+   "dev": "ELT",
+   "u": 0.0,
+   "v": 0.0,
+   "arg": 261,
+   "param": "DA20_LED_ELT"
+  },
+  {
+   "id": "TFC_MUTE",
+   "kind": "button_n227",
+   "dev": "ELEC",
+   "cmd": "tfc_mute",
+   "arg": 168,
+   "u": 0.0,
+   "v": 0.0,
+   "hint": "Traffic Alert MUTE"
+  }
+ ]
+}

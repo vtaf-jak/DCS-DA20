@@ -1,0 +1,6 @@
+-- DA20-C1 outside sound: da20_ext_idle (tools/gen_engine_sounds.py)
+wave = "Effects/Aircrafts/DA20-C1/da20_ext_idle"   -- relative to the Sounds folder
+gain = 1.00
+position = {1.6, 0.0, 0.0}         -- metres from the aircraft's origin: forward, up, right
+inner_radius = 25
+outer_radius = 3000

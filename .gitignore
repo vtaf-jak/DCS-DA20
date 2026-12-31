@@ -1,0 +1,23 @@
+# The purchased 3D model must never get in here: neither its files nor what is built from them
+*.blend
+*.blend1
+*.edm
+*.fbx
+*.obj
+*.glb
+mod/DA20-C1/Textures/n227_*
+
+# finished mod and other builds
+*.zip
+*.dll
+efm/bin/
+efm/obj/
+__pycache__/
+*.pyc
+
+# what the mod writes while flying (contains addresses of the players)
+DA20_*.log
+DA20_*.csv
+DA20_flightplans.txt
+DA20_follow.txt
+DA20_hours.txt
